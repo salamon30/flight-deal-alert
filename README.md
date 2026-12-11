@@ -1,6 +1,18 @@
 # Flight deal alert
 
+[![tests](https://github.com/salamon30/flight-deal-alert/actions/workflows/tests.yml/badge.svg)](https://github.com/salamon30/flight-deal-alert/actions/workflows/tests.yml)
+[![check fares](https://github.com/salamon30/flight-deal-alert/actions/workflows/check.yml/badge.svg)](https://github.com/salamon30/flight-deal-alert/actions/workflows/check.yml)
+
 A Telegram message when a flight anywhere becomes very cheap, error fares included. Runs on GitHub Actions every 3 hours, so no computer has to stay on.
+
+> **At a glance**
+>
+> - **What:** watches ~18,000 routes every 3 hours (round trips from 15 airports to everywhere, one-way flights home from everywhere) plus two deal sites, and sends a Telegram message only when a fare is unusually cheap.
+> - **How "unusually cheap" is decided:** each route's own median price, learned from its history, combined with an absolute cap per region, so a 2,000 € route falling to 1,200 € does not count as a deal.
+> - **Tuned on live data, not guessed:** a first dry run flagged 60 fares; most were ordinary short-haul prices and the same city repeated across months. Splitting regions by distance and grouping by city brought it to 4, all genuinely cheap.
+> - **Stack:** Python standard library only (no dependencies), GitHub Actions (cron + cache), Telegram Bot API, Travelpayouts Data API, ECB exchange rates. 26 tests.
+
+<p align="center"><img src="docs/alert.png" alt="Telegram alert: Istanbul to South Korea, 260 EUR return, from Fly4free" width="360"></p>
 
 ## Two ways it finds deals
 
@@ -16,6 +28,15 @@ A Telegram message when a flight anywhere becomes very cheap, error fares includ
    One message per far-away city and direction, with other cheap airports and months listed in it. Routes need about 1.5 days of history before the relative rule applies. The history lives in the GitHub Actions cache, not in the repository.
 
 Prices are converted to EUR with the European Central Bank's daily rates. Each deal is sent once; a route is alerted again only if its price falls by another 5%.
+
+## Design decisions
+
+- **Data sources were checked, not assumed.** Skyscanner's API is limited to approved large partners, Google Flights has no public API, Kiwi.com takes new partners by invitation only, and Amadeus closed its free tier in July 2026. Travelpayouts (Aviasales) is the open option, and one request per airport returns prices to every destination, which makes "everywhere" affordable: about 130 requests per run.
+- **Median, not mean.** One odd cached price should not move a route's "usual" price.
+- **Relative and absolute together.** Relative drops alone flood the channel with routes that are merely less expensive than usual; absolute caps alone miss a 300 € route falling to 150 €. A fare needs both, or must be cheap enough on its own (under 0.6x the region's cap) to be a likely error fare.
+- **Regions by distance, not by map.** Gulf, Iraq and Central Asia started in the long-haul region with India and Africa; a live check then flagged ordinary 60-75 € one-way fares from Erbil and Kuwait. They now share the short/medium-haul caps with North Africa.
+- **Destination parsing reads the end of the title.** "Flights from Poland to Mexico" is a Mexico deal; matching any place name sent it to Europe. The text after the last "to"/"nach" decides.
+- **State split by size.** What was already sent (small, must not be lost) is committed to the repository; the price history (~400 KB, changes every run) lives in the Actions cache, and a lost cache only means 1.5 days of relearning.
 
 ## Setup
 
