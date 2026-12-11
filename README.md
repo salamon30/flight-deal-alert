@@ -10,7 +10,7 @@ A Telegram message when a flight anywhere becomes very cheap, error fares includ
 > - **What:** watches ~18,000 routes every 3 hours (round trips from 15 airports to everywhere, one-way flights home from everywhere) plus two deal sites, and sends a Telegram message only when a fare is unusually cheap.
 > - **How "unusually cheap" is decided:** each route's own median price, learned from its history, combined with an absolute cap per region, so a 2,000 € route falling to 1,200 € does not count as a deal.
 > - **Tuned on live data, not guessed:** a first dry run flagged 60 fares; most were ordinary short-haul prices and the same city repeated across months. An absolute cap per region and grouping by city cut that to 3, all genuinely cheap; after adding more airports, moving the Gulf and Central Asia to the short-haul caps cut first-run messages from 9 to 4.
-> - **Stack:** Python standard library only (no dependencies), GitHub Actions (cron + cache), Telegram Bot API, Travelpayouts Data API, ECB exchange rates. 26 tests.
+> - **Stack:** Python standard library only (no dependencies), GitHub Actions (cron + cache), Telegram Bot API, Travelpayouts Data API, ECB exchange rates. 45 tests.
 
 <p align="center"><img src="docs/alert.png" alt="Telegram alert: Istanbul to South Korea, 260 EUR return, from Fly4free" width="360"></p>
 
@@ -18,8 +18,8 @@ A Telegram message when a flight anywhere becomes very cheap, error fares includ
 
 1. **Deal sites** (no key needed): reads the RSS feeds of [Fly4free](https://www.fly4free.com/) and [Urlaubspiraten](https://www.urlaubspiraten.de/), where people find error fares and big price drops by hand. Alerts when the price is under the destination region's cap in `config.toml` (round trip: Far East €450, Oceania €650, South America €450, North America €300, Africa/India/Indian Ocean €250, North Africa/Middle East/Gulf/Central Asia €80, Europe/Turkey €40), or always when the post says "error fare".
 2. **Own price tracking** (free [Travelpayouts](https://www.travelpayouts.com/) token), in two directions, for each of the next 6 months:
-   - **out:** round trips from 15 airports within reach of Regensburg (Munich, Memmingen, Nuremberg, Frankfurt, Berlin, Vienna, Salzburg, Prague, Budapest, Zurich) or in Turkey (Istanbul IST/SAW, Ankara, Izmir, Antalya) **to everywhere**;
-   - **home:** one-way flights **from everywhere** to Istanbul (IST/SAW) and the airports a few hours from Regensburg (Munich, Memmingen, Nuremberg, Prague, Vienna, Salzburg, Frankfurt), e.g. Tokyo → Istanbul; caps are half the round-trip caps.
+   - **out:** round trips from 14 cities within reach of Regensburg (Munich, Memmingen, Nuremberg, Frankfurt, Berlin, Vienna, Salzburg, Prague, Budapest, Zurich) or in Turkey (Istanbul, both airports, Ankara, Izmir, Antalya) **to everywhere**; queries use city codes, since the API reports Sabiha Gökçen under Istanbul's code anyway and asking for both airports counted every route twice;
+   - **home:** one-way flights **from everywhere** to Istanbul (both airports) and the airports a few hours from Regensburg (Munich, Memmingen, Nuremberg, Prague, Vienna, Salzburg, Frankfurt), e.g. Tokyo → Istanbul; caps are half the round-trip caps.
 
    One request per airport and month covers every route Aviasales users searched in the last 48 hours: about 20,000 routes per run. Domestic routes are skipped. A route is alerted when its fare is
    - **40% or more below its usual (median) price** and at most 1.5x the region's cap (so "less expensive than usual" is not enough), or
