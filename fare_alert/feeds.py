@@ -6,7 +6,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
-from fare_alert.money import find_prices, to_eur
+from fare_alert.money import find_prices_at, to_eur
 from fare_alert.regions import ERROR_FARE, destination_region
 
 FEEDS = {
@@ -26,6 +26,7 @@ class Deal:
     price_eur: float | None
     price_text: str | None
     error_fare: bool
+    one_way: bool = False
 
 
 def _text(s: str | None) -> str:
@@ -34,6 +35,26 @@ def _text(s: str | None) -> str:
 
 # Packages, cruises and hotels are not flight deals, even with a flight inside
 NOT_FLIGHT = re.compile(r"\bp\.p\.|\bnights?\b|hotel|cruise|kreuzfahrt|nächte|all inclusive|gutschein|voucher", re.I)
+
+
+ONE_WAY = re.compile(r"\s*(?:one[- ]?way|oneway|single|einfach|one-way)", re.I)
+RETURN = re.compile(r"\s*(?:return|round[- ]?trip|r/t|hin und zurück|hin- und rückflug|retour)", re.I)
+
+
+def choose_price(text: str) -> tuple[float, str, bool] | None:
+    """(amount, currency, one_way) for the price to compare with the caps, which are for round trips.
+    A price followed by "return" wins; then an unlabelled one; a price followed by "one-way" is used
+    only if there is nothing else, and is then marked one-way so its cap can be halved.
+    "€490 return or €250 one-way" -> 490; "Frankfurt to New York for €199 one-way" -> 199, one way."""
+    labelled = []
+    for _, end, amount, cur in find_prices_at(text):
+        after = text[end:end + 25]
+        rank = 0 if RETURN.match(after) else 2 if ONE_WAY.match(after) else 1
+        labelled.append((rank, amount, cur))
+    if not labelled:
+        return None
+    rank, amount, cur = min(labelled, key=lambda x: x[0])  # stable: first price of the best rank
+    return amount, cur, rank == 2
 
 
 def is_flight(source: str, link: str, title: str, categories: list[str]) -> bool:
@@ -55,13 +76,12 @@ def parse(source: str, xml_bytes: bytes, rates: dict) -> list[Deal]:
         if not is_flight(source, link, title, categories):
             continue
         description = _text(item.findtext("description"))
-        # Price: from the title if it has one ("... for €437"), else the first one in the description
-        prices = find_prices(title) or find_prices(description)
+        # Price: from the title if it has one ("... for €437"), else from the description
+        chosen = choose_price(title) or choose_price(description)
         price_eur = price_text = None
-        if prices:
-            # "from €137 one-way or €260 return": the caps are for round trips, so take the return price
-            one_way_first = len(prices) > 1 and re.search(r"one[- ]way|oneway|one way", title, re.I)
-            amount, cur = prices[-1] if one_way_first else prices[0]
+        one_way = False
+        if chosen:
+            amount, cur, one_way = chosen
             price_eur, price_text = to_eur(amount, cur, rates), f"{amount:,.0f} {cur}"
         # Destination: title first; Urlaubspiraten titles are short, so fall back to the link's last
         # part ("/fluege/taiwan-air-china"), not the whole link: "/flight-deals/europe/" names the origin
@@ -69,7 +89,7 @@ def parse(source: str, xml_bytes: bytes, rates: dict) -> list[Deal]:
         region = destination_region(title) or destination_region(slug) or "elsewhere"
         deals.append(Deal(
             id=(item.findtext("guid") or link).strip(), source=source, title=title, link=link, region=region,
-            price_eur=price_eur, price_text=price_text,
+            price_eur=price_eur, price_text=price_text, one_way=one_way,
             error_fare=bool(ERROR_FARE.search(title + " " + description + " " + " ".join(categories))),
         ))
     return deals
@@ -79,7 +99,9 @@ def worth_alerting(deal: Deal, caps: dict[str, float]) -> bool:
     if deal.error_fare:
         return True
     cap = caps.get(deal.region)
-    return cap is not None and deal.price_eur is not None and deal.price_eur <= cap
+    if cap is None or deal.price_eur is None:
+        return False
+    return deal.price_eur <= (cap / 2 if deal.one_way else cap)
 
 
 def fetch(url: str, timeout: float = 30) -> bytes:

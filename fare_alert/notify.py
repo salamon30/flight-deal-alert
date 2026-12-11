@@ -3,6 +3,7 @@
 import html
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -20,33 +21,37 @@ REGION_NAME = {
 
 def deal_message(deal) -> str:
     head = "⚠️ <b>FİYAT HATASI OLABİLİR</b>" if deal.error_fare else "✈️ <b>Ucuz bilet</b>"
-    price = f"{deal.price_text} (≈ €{deal.price_eur:,.0f})" if deal.price_eur else "fiyat ilanda"
+    if deal.price_eur is not None:
+        price = f"{deal.price_text} (≈ €{deal.price_eur:,.0f}){' tek yön' if deal.one_way else ''}"
+    else:
+        price = "fiyat ilanda"
     return (f"{head} · {REGION_NAME.get(deal.region, '')}\n"
             f"{html.escape(deal.title)}\n"
-            f"💶 {price}\n"
-            f"🔗 {deal.link}\n"
-            f"<i>Kaynak: {deal.source}</i>")
+            f"💶 {html.escape(price)}\n"
+            f"🔗 {html.escape(deal.link)}\n"
+            f"<i>Kaynak: {html.escape(deal.source)}</i>")
 
 
 def fare_message(alert, cities: dict, also: list = ()) -> str:
     f = alert.fare
 
-    def city(code: str) -> str:
-        return f"{cities.get(code, {}).get('name', code)} ({code})"
+    def city(code: str, airport: str) -> str:
+        return f"{html.escape(cities.get(code, {}).get('name', code))} ({airport or code})"
 
     dates = f.departure_at[:10] + (f" → {f.return_at[:10]}" if f.return_at else "")
     stops = "aktarmasız" if f.transfers == 0 else f"{f.transfers} aktarma"
-    if alert.usual:
-        drop = 100 * (1 - f.price_eur / alert.usual)
+    drop = 100 * (1 - f.price_eur / alert.usual) if alert.usual else 0
+    if drop > 0:
         head = "⚠️ <b>FİYAT HATASI OLABİLİR</b>" if drop >= 60 else "📉 <b>Fiyat düştü</b>"
         compare = f"Bu rotanın normali: €{alert.usual:,.0f} (%{drop:.0f} ucuz)\n"
     else:
         head, compare = "⚠️ <b>Çok ucuz</b>", "Bu bölge için çok düşük bir fiyat\n"
     return (f"{head} · {REGION_NAME.get(alert.region, '')}\n"
-            f"<b>{city(f.origin)} → {city(f.destination)}</b> {'tek yön' if f.one_way else 'gidiş-dönüş'} "
+            f"<b>{city(f.origin, f.origin_airport)} → {city(f.destination, f.destination_airport)}</b> "
+            f"{'tek yön' if f.one_way else 'gidiş-dönüş'} "
             f"<b>€{f.price_eur:,.0f}</b>\n"
             f"{compare}"
-            f"📅 {dates} · {f.airline} · {stops}\n"
+            f"📅 {dates} · {html.escape(f.airline)} · {stops}\n"
             f"{_also(also)}"
             f"🔗 {html.escape(f.link)}\n"
             f"<i>Önbellekteki fiyat: almadan önce sitede kontrol et.</i>")
@@ -57,7 +62,7 @@ def _also(others: list) -> str:
     if not others:
         return ""
     def near(a) -> str:  # the home-side airport: destination of a flight home, origin of a round trip
-        return a.fare.destination if a.fare.one_way else a.fare.origin
+        return a.fare.destination_airport if a.fare.one_way else a.fare.origin_airport
 
     shown = ", ".join(f"{near(a)} {a.fare.month} €{a.fare.price_eur:,.0f}" for a in others[:4])
     more = f" (+{len(others) - 4})" if len(others) > 4 else ""
@@ -73,6 +78,10 @@ def send(text: str) -> bool:
     try:
         with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", body, timeout=30) as r:
             return bool(json.loads(r.read()).get("ok"))
+    except urllib.error.HTTPError as e:
+        # Telegram's own error text ("can't parse entities ...") helps; the URL holds the token: never print it
+        print(f"Telegram error: HTTP {e.code}: {e.read()[:300].decode(errors='replace')}")
+        return False
     except Exception as e:  # noqa: BLE001
-        print(f"Telegram error: {type(e).__name__}")  # never print the token-bearing URL
+        print(f"Telegram error: {type(e).__name__}")
         return False

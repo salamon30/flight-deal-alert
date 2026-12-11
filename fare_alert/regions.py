@@ -40,12 +40,14 @@ REGIONS = {
         "marrakesch", "agadir", "fes", "tunisia", "tunesien", "djerba", "algeria", "algerien", "dubai",
         "abu dhabi", "emirates", "emirate", "oman", "muscat", "maskat", "qatar", "katar", "doha", "kuwait",
         "uzbekistan", "usbekistan", "kazakhstan", "kasachstan", "almaty",
+        "saudi", "riyadh", "riad", "jeddah", "dschidda", "bahrain", "iraq", "irak", "erbil", "baghdad", "bagdad",
     ],
     "middle_east_africa_india": [
         "india", "indien", "mumbai", "delhi", "goa", "kerala", "sri lanka", "colombo", "maldives", "malediven",
         "nepal", "kathmandu", "south africa", "südafrika", "cape town", "kapstadt", "johannesburg",
         "kenya", "kenia", "nairobi", "zanzibar", "sansibar", "tanzania", "tansania", "mauritius", "seychelles",
         "seychellen", "namibia", "cape verde", "kap verde", "madagascar", "madagaskar", "africa",
+        "réunion", "reunion", "indian ocean", "indischer ozean",
         "afrika",
     ],
     "europe": [
@@ -78,21 +80,23 @@ _PATTERNS = {
 ERROR_FARE = re.compile(r"error fare|mistake fare|price error|fehlerfare|preisfehler|error-fare", re.I)
 
 
-def destination_part(text: str) -> str:
-    """The words that name the destination: after the last " to " / " nach ", or else
-    everything before the first "from" ("Namibia from €625! Flights from Vienna" -> "Namibia").
-    Without this, the origin city would decide the region: "from Poland to Mexico" is not Europe."""
+def destination_parts(text: str) -> list[str]:
+    """The pieces of a title that can name the destination, most likely first: what follows each
+    " to " / " nach " (first one first), then everything before the first "from".
+    Without this, the origin city would decide the region: "from Poland to Mexico" is not Europe.
+    The first "to" wins over the last, so "Vienna to Bali (return to Munich)" is Bali and
+    "Munich to Tokyo! Book up to May" is Tokyo; "up to" is not a direction at all."""
+    text = re.sub(r"\bup to\b", " ", text, flags=re.I)
     parts = re.split(r"\b(?:to|nach)\b", text, flags=re.I)
-    if len(parts) > 1:
-        return parts[-1]
-    return re.split(r"\b(?:from|ab|von)\b", text, maxsplit=1, flags=re.I)[0]
+    before_from = re.split(r"\b(?:from|ab|von)\b", text, maxsplit=1, flags=re.I)[0]
+    return parts[1:] + [before_from]
 
 
 def destination_region(text: str) -> str | None:
-    target = destination_part(text)
-    for name in ORDER:
-        if _PATTERNS[name].search(target):
-            return name
+    for part in destination_parts(text):
+        for name in ORDER:
+            if _PATTERNS[name].search(part):
+                return name
     return None
 
 

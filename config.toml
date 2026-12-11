@@ -21,17 +21,21 @@ elsewhere = 250
 #    has `min_history` earlier checks (about 1.5 days at 8 runs a day), and no more than
 #    `cap_factor` x the region's cap above (e.g. Far East: 1.5 x 450 = 675 EUR); OR
 #  - a fare under `error_fare_factor` x the region's cap (e.g. Far East: 0.6 x 450 = 270 EUR),
-#    alerted even before the route has a history.
-# Round trips from these airports to everywhere: within reach of Regensburg, and Turkey
+#    alerted even before the route has a history; afterwards it must also be below its usual price.
+# City codes, not airport codes: "IST" covers both Istanbul airports (IST and SAW), and the API
+# answers with the city code anyway. Round trips from these cities to everywhere: within reach
+# of Regensburg, and Turkey (ANK = Ankara, IZM = Izmir)
 out_from = ["MUC", "FMM", "NUE", "FRA", "BER", "VIE", "SZG", "PRG", "BUD", "ZRH",
-            "IST", "SAW", "ESB", "ADB", "AYT"]
-# One-way flights from everywhere to these airports (e.g. Tokyo -> Istanbul), with caps
-# at `one_way_share` of the round-trip caps. Any of them is a few hours from Regensburg by
+            "IST", "ANK", "IZM", "AYT"]
+# One-way flights from everywhere to these cities (e.g. Tokyo -> Istanbul), with caps at
+# `one_way_share` of the round-trip caps. Any of them is a few hours from Regensburg by
 # train or bus, so a cheap flight into Prague is as good as one into Munich.
-home_to = ["IST", "SAW", "MUC", "FMM", "NUE", "PRG", "VIE", "SZG", "FRA"]
+home_to = ["IST", "MUC", "FMM", "NUE", "PRG", "VIE", "SZG", "FRA"]
 one_way_share = 0.5
 months_ahead = 6
 drop_vs_usual = 0.40
 min_history = 12
 cap_factor = 1.5
 error_fare_factor = 0.6
+# Once a route has a history, the absolute rule also needs the fare this far below its usual price
+error_fare_min_drop = 0.2

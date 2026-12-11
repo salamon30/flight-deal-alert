@@ -29,7 +29,7 @@ def test_to_eur():
 @pytest.mark.parametrize("text,region", [
     ("Cheap flights from Frankfurt to Seoul", "far_east"),
     ("Flights from Poland to Puerto Vallarta, Mexico", "north_america"),  # the origin must not decide
-    ("Xmas in Cape Verde from Warsaw to the island of Sal", None),  # "island" is not Iceland here
+    ("Xmas in Cape Verde from Warsaw to the island of Sal", "middle_east_africa_india"),  # "island" is not Iceland here
     ("Flights from Munich to Buenos Aires for €480", "south_america"),
     ("Cheap flights from London to Melbourne & Sydney", "oceania"),
     ("Prague to New York for €304", "north_america"),
@@ -72,7 +72,7 @@ def test_one_way_and_return_takes_the_return_price():
     assert deal.price_eur == 260 and deal.region == "far_east"
 
 
-CFG = {"drop_vs_usual": 0.4, "min_history": 6, "cap_factor": 1.5, "error_fare_factor": 0.6}
+CFG = {"drop_vs_usual": 0.4, "min_history": 6, "cap_factor": 1.5, "error_fare_factor": 0.6, "error_fare_min_drop": 0.2}
 
 
 def test_relative_drop_needs_history_and_a_real_drop():
@@ -122,3 +122,79 @@ def test_check_skips_domestic_and_halves_caps_for_flights_home(monkeypatch):
     assert problems == []
     assert sorted((a.far_end, a.fare.one_way) for a in alerts) == [("SEL", False), ("TYO", True)]
     assert not any(k.startswith("ANK") for k in history)  # domestic: not even recorded
+
+
+# --- review fixes (2026-12-11) ---
+
+from fare_alert.feeds import choose_price  # noqa: E402
+from fare_alert.prices import Fare, cheapest_everywhere, judge, prune, region_of  # noqa: E402,F401
+
+CFG2 = {"min_history": 12, "drop_vs_usual": 0.4, "cap_factor": 1.5, "error_fare_factor": 0.6,
+        "error_fare_min_drop": 0.2}
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Boeing aircraft 787 flights from Munich to Tokyo", []),
+    ("Only 5 seats left 10 days to book", []),
+    ("Try 2 airlines to Japan", []),
+    ("Only €99 2027 dates from Munich to Tokyo", [(99.0, "EUR")]),
+    ("CA$450 or AU$600", [(450.0, "CAD"), (600.0, "AUD")]),
+    ("Istanbul - Seul 7.450 TL", [(7450.0, "TRY")]),
+])
+def test_prices_ignore_words_and_years(text, expected):
+    assert find_prices(text) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("€490 return or €250 one-way", (490.0, "EUR", False)),
+    ("from €137 one-way or €260 return", (260.0, "EUR", False)),
+    ("Frankfurt to New York for €199 one-way", (199.0, "EUR", True)),
+    ("Tokyo for €450", (450.0, "EUR", False)),
+])
+def test_choose_price_prefers_return(text, expected):
+    assert choose_price(text) == expected
+
+
+@pytest.mark.parametrize("text, region", [
+    ("Réunion from €493 return! Direct flights from Paris to the Indian Ocean", "middle_east_africa_india"),
+    ("Munich to Tokyo! Book up to May 2027 for €350", "far_east"),
+    ("Vienna to Bali (return to Munich) for €390", "far_east"),
+    ("Cheap flights from Vienna to Riyadh", "near_east"),
+])
+def test_destination_review_cases(text, region):
+    assert destination_region(text) == region
+
+
+def test_absolute_rule_needs_a_real_drop_once_usual_is_known():
+    history = [20.0] * 12
+    assert judge(24, history, 40, CFG2) == (False, 20.0)  # above usual: never "price dropped"
+    assert judge(20, history, 40, CFG2) == (False, 20.0)  # always this cheap: not news
+    assert judge(15, history, 40, CFG2) == (True, 20.0)  # 25 % below usual and very cheap
+    assert judge(20, [], 40, CFG2) == (True, None)  # no history yet: absolute rule alone
+
+
+def test_region_by_longitude():
+    assert region_of({"country": "CN", "lon": 87.6}) == "near_east"  # Urumqi
+    assert region_of({"country": "CN", "lon": 121.5}) == "far_east"  # Shanghai
+    assert region_of({"country": "RU", "lon": 131.9}) == "far_east"  # Vladivostok
+    assert region_of({"country": "RU", "lon": 37.6}) == "europe"  # Moscow
+
+
+def test_prune_drops_past_months():
+    from datetime import date
+    h = {"MUC-TYO-2026-11": [1], "MUC-TYO-2026-12": [1], "IST-HND-2027-01-ow": [1]}
+    assert set(prune(h, date(2026, 12, 11))) == {"MUC-TYO-2026-12", "IST-HND-2027-01-ow"}
+
+
+def test_duplicate_routes_keep_the_cheapest(monkeypatch):
+    rows = [{"origin": "TYO", "destination": "IST", "price": p, "destination_airport": a}
+            for p, a in ((300, "IST"), (210, "SAW"))]
+    monkeypatch.setattr("fare_alert.prices._get", lambda *a, **k: {"success": True, "data": rows})
+    fares = cheapest_everywhere("IST", "2027-02", "t", home=True)
+    assert [(f.price_eur, f.destination_airport) for f in fares] == [(210.0, "SAW")]
+
+
+def test_check_reports_missing_city_list():
+    from fare_alert.prices import check
+    alerts, problems = check({}, "t", {}, {}, cities={})
+    assert alerts == [] and "city list" in problems[0]
