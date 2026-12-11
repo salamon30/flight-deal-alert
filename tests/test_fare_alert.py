@@ -72,14 +72,33 @@ def test_one_way_and_return_takes_the_return_price():
     assert deal.price_eur == 260 and deal.region == "far_east"
 
 
-def test_unusually_cheap_needs_history_and_a_real_drop():
+CFG = {"drop_vs_usual": 0.4, "min_history": 6, "cap_factor": 1.5, "error_fare_factor": 0.6}
+
+
+def test_relative_drop_needs_history_and_a_real_drop():
     history = [600, 620, 580, 610, 590, 605]
-    assert prices.is_unusually_cheap(300, history[:3], 0.4, 6) == (False, None)  # not enough history yet
-    cheap, usual = prices.is_unusually_cheap(350, history, 0.4, 6)
-    assert cheap and usual == 602.5
-    assert not prices.is_unusually_cheap(400, history, 0.4, 6)[0]  # 34% below: not enough
+    assert prices.judge(350, history[:3], 450, CFG) == (False, None)  # not enough history yet
+    assert prices.judge(350, history, 450, CFG) == (True, 602.5)
+    assert not prices.judge(400, history, 450, CFG)[0]  # 34% below usual: not enough
     # One earlier odd price does not move "usual" much (median, not mean)
-    assert prices.is_unusually_cheap(350, history + [5000], 0.4, 6)[1] == 605
+    assert prices.judge(350, history + [5000], 450, CFG)[1] == 605
+
+
+def test_relative_drop_must_also_be_cheap_for_the_region():
+    # 40% off a 2000 EUR route is still 1200 EUR: not "very cheap" for the Far East (cap 450 x 1.5)
+    assert not prices.judge(1200, [2000] * 6, 450, CFG)[0]
+
+
+def test_absolute_rule_works_without_history_and_unwatched_regions_never_alert():
+    assert prices.judge(260, [], 450, CFG) == (True, None)  # under 0.6 x 450 = 270
+    assert prices.judge(280, [], 450, CFG) == (False, None)
+    assert prices.judge(10, [500] * 6, None, CFG) == (False, None)
+
+
+def test_region_of_country():
+    from fare_alert.regions import region_of_country
+    assert [region_of_country(c) for c in ("KR", "us", "TR", "AU", "BR", "MV", "AQ")] == [
+        "far_east", "north_america", "europe", "oceania", "south_america", "middle_east_africa_india", "elsewhere"]
 
 
 def test_months_wrap_the_year():

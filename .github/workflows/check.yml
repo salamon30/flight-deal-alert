@@ -21,15 +21,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Check deal sites and routes, send alerts
+      # Price history (~7,000 routes, changes every run) lives in the Actions cache, not in git.
+      # Each run restores the newest copy and saves its own; if it is ever lost, routes relearn
+      # their usual prices in about 1.5 days.
+      - name: Restore price history
+        uses: actions/cache/restore@v4
+        with:
+          path: state/price_history.json
+          key: price-history-${{ github.run_id }}
+          restore-keys: price-history-
+      - name: Check deal sites and prices, send alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
         run: python -m fare_alert.main
-      - name: Save state
+      - name: Save price history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state/price_history.json
+          key: price-history-${{ github.run_id }}
+      - name: Save what was sent
         run: |
           git config user.name "fare-alert"
           git config user.email "fare-alert@users.noreply.github.com"
-          git add state
+          git add state/seen.json
           git diff --cached --quiet || (git commit -q -m "Update state" && git pull -q --rebase && git push -q)

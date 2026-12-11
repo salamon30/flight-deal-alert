@@ -1,4 +1,7 @@
-"""One check: read the deal sites, track own routes, send Telegram alerts for what is new.
+"""One check: read the deal sites, track prices to everywhere, send Telegram alerts for what is new.
+
+state/seen.json (what was already sent) is committed back to the repository; state/price_history.json
+is large and changes every run, so the workflow keeps it in the GitHub Actions cache instead.
 
   python -m fare_alert.main             # real run (sends if Telegram secrets are set)
   python -m fare_alert.main --dry-run   # print messages, change no state
@@ -16,7 +19,7 @@ from fare_alert.money import fetch_rates
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "state"
-SEEN_DAYS, HISTORY_DAYS = 21, 60
+SEEN_DAYS = 21
 
 
 def load_json(path: Path, default):
@@ -52,15 +55,21 @@ def main() -> None:
 
     token = os.getenv("TRAVELPAYOUTS_TOKEN")
     if token:
-        for fare, usual, region in prices.check_routes(cfg["prices"]["routes"], token, history, cfg["prices"]):
-            # Same route and month: alert again only if the price fell by another 5%
-            key = prices.route_key(fare.origin, fare.destination, fare.month)
-            if key in fares and fare.price_eur > 0.95 * fares[key]["price"]:
+        cities = prices.load_cities()
+        alerts, more = prices.check(cfg["prices"]["origins"], token, history, cfg["prices"], caps, cities)
+        problems += more
+        print(f"price tracking: {len(history)} routes known, {len(alerts)} cheap fare(s) found")
+        # One message per destination (its cheapest fare; other origins and months listed in it).
+        # A destination is alerted again only if its price fell by another 5%.
+        by_destination: dict[str, list] = {}
+        for a in sorted(alerts, key=lambda a: a.fare.price_eur):
+            by_destination.setdefault(a.fare.destination, []).append(a)
+        for dest, group in by_destination.items():
+            best, key = group[0], f"to:{dest}"
+            if key in fares and best.fare.price_eur > 0.95 * fares[key]["price"]:
                 continue
-            if notify.send(notify.fare_message(fare, usual, region)):
-                fares[key], sent = {"t": now, "price": fare.price_eur}, sent + 1
-        cutoff = now - HISTORY_DAYS * 86400
-        history = {k: [x for x in v if x[0] >= cutoff] for k, v in history.items()}
+            if notify.send(notify.fare_message(best, cities, also=group[1:])):
+                fares[key], sent = {"t": now, "price": best.fare.price_eur}, sent + 1
     else:
         problems.append("TRAVELPAYOUTS_TOKEN not set: own price tracking skipped")
 

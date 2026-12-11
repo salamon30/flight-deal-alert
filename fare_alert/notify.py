@@ -11,7 +11,8 @@ REGION_NAME = {
     "oceania": "Avustralya / Okyanusya",
     "south_america": "Güney Amerika",
     "north_america": "Kuzey Amerika / Karayipler",
-    "middle_east_africa_india": "Orta Doğu / Afrika / Hindistan",
+    "middle_east_africa_india": "Körfez / Afrika / Hindistan",
+    "near_east": "Kuzey Afrika / Yakın Doğu",
     "europe": "Avrupa / Türkiye",
     "elsewhere": "Diğer",
 }
@@ -27,17 +28,36 @@ def deal_message(deal) -> str:
             f"<i>Kaynak: {deal.source}</i>")
 
 
-def fare_message(fare, usual: float, region: str) -> str:
-    drop = 100 * (1 - fare.price_eur / usual)
-    dates = fare.departure_at[:10] + (f" → {fare.return_at[:10]}" if fare.return_at else "")
-    stops = "aktarmasız" if fare.transfers == 0 else f"{fare.transfers} aktarma"
-    error = "⚠️ <b>FİYAT HATASI OLABİLİR</b>" if drop >= 60 else "📉 <b>Fiyat düştü</b>"
-    return (f"{error} · {REGION_NAME.get(region, '')}\n"
-            f"<b>{fare.origin} → {fare.destination}</b> gidiş-dönüş <b>€{fare.price_eur:,.0f}</b>\n"
-            f"Bu rotanın normali: €{usual:,.0f} (%{drop:.0f} ucuz)\n"
-            f"📅 {dates} · {fare.airline} · {stops}\n"
-            f"🔗 {fare.link}\n"
+def fare_message(alert, cities: dict, also: list = ()) -> str:
+    f = alert.fare
+
+    def city(code: str) -> str:
+        return f"{cities.get(code, {}).get('name', code)} ({code})"
+
+    dates = f.departure_at[:10] + (f" → {f.return_at[:10]}" if f.return_at else "")
+    stops = "aktarmasız" if f.transfers == 0 else f"{f.transfers} aktarma"
+    if alert.usual:
+        drop = 100 * (1 - f.price_eur / alert.usual)
+        head = "⚠️ <b>FİYAT HATASI OLABİLİR</b>" if drop >= 60 else "📉 <b>Fiyat düştü</b>"
+        compare = f"Bu rotanın normali: €{alert.usual:,.0f} (%{drop:.0f} ucuz)\n"
+    else:
+        head, compare = "⚠️ <b>Çok ucuz</b>", "Bu bölge için çok düşük bir fiyat\n"
+    return (f"{head} · {REGION_NAME.get(alert.region, '')}\n"
+            f"<b>{city(f.origin)} → {city(f.destination)}</b> gidiş-dönüş <b>€{f.price_eur:,.0f}</b>\n"
+            f"{compare}"
+            f"📅 {dates} · {f.airline} · {stops}\n"
+            f"{_also(also)}"
+            f"🔗 {html.escape(f.link)}\n"
             f"<i>Önbellekteki fiyat: almadan önce sitede kontrol et.</i>")
+
+
+def _also(others: list) -> str:
+    """Other cheap fares to the same destination: "Ayrıca: IST 2027-02 €140, SAW 2027-03 €150 (+3)"."""
+    if not others:
+        return ""
+    shown = ", ".join(f"{a.fare.origin} {a.fare.month} €{a.fare.price_eur:,.0f}" for a in others[:4])
+    more = f" (+{len(others) - 4})" if len(others) > 4 else ""
+    return f"➕ Ayrıca: {shown}{more}\n"
 
 
 def send(text: str) -> bool:
