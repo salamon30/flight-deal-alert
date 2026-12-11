@@ -1,0 +1,34 @@
+# What counts as "very cheap". Prices are per person, round trip, in EUR.
+# Other currencies are converted with the European Central Bank's daily rates.
+
+[deals]
+# Deal sites: alert when the destination is in a watched region and the price is
+# at or under that region's cap, or always when the post says it is an error fare.
+far_east_max_eur = 450
+europe_max_eur = 40
+
+[prices]
+# Own price tracking (needs TRAVELPAYOUTS_TOKEN): alert when the cheapest fare for a
+# route and month is this much below that route's usual (median) price...
+drop_vs_usual = 0.40
+# ...once at least this many earlier checks exist for the route (about 1.5 days at 8 runs a day).
+min_history = 12
+# Months ahead to search, starting with the current one.
+months_ahead = 3
+
+[[prices.routes]]
+# Turkey and Germany to the Far East
+origins = ["IST", "SAW", "MUC", "NUE"]
+destinations = ["SEL", "TYO", "OSA", "BKK", "HKT", "SGN", "HAN", "KUL", "SIN", "DPS", "MNL", "TPE", "HKG"]
+region = "far_east"
+
+[[prices.routes]]
+# Germany <-> Turkey
+origins = ["MUC", "NUE"]
+destinations = ["IST", "SAW", "AYT", "ADB", "ESB"]
+region = "europe"
+
+[[prices.routes]]
+origins = ["IST", "SAW"]
+destinations = ["MUC", "NUE", "BER", "FRA", "VIE", "PRG", "BUD", "ROM", "BCN", "PAR", "AMS", "LON"]
+region = "europe"

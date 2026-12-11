@@ -1,0 +1,75 @@
+from datetime import date
+
+import pytest
+
+from fare_alert import feeds, prices
+from fare_alert.money import FALLBACK_RATES, find_prices, to_eur
+from fare_alert.regions import destination_region
+
+RATES = FALLBACK_RATES
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Cheap flights from Frankfurt to Seoul, South Korea from €499", [(499, "EUR")]),
+    ("from London to Philippines for £380", [(380, "GBP")]),
+    ("Istanbul - Seul 7.450 TL", [(7450, "TRY")]),
+    ("Flüge nach Taiwan ab 466€ hin und zurück", [(466, "EUR")]),
+    ("Premium Economy to Japan from €1,298", [(1298, "EUR")]),
+    ("Holiday for 4 people", []),
+])
+def test_find_prices(text, expected):
+    assert find_prices(text) == expected
+
+
+def test_to_eur():
+    assert to_eur(7450, "TRY", {"TRY": 55.5}) == pytest.approx(134.23, abs=0.01)
+    assert to_eur(10, "XYZ", RATES) is None
+
+
+@pytest.mark.parametrize("text,region", [
+    ("Cheap flights from Frankfurt to Seoul", "far_east"),
+    ("Flights from Poland to Puerto Vallarta, Mexico", None),  # the origin must not decide
+    ("Xmas in Cape Verde from Warsaw to the island of Sal", None),  # "island" is not Iceland here
+    ("Cheap flights from Berlin to Antalya for €39", "europe"),
+    ("Günstige Flüge nach Taiwan", "far_east"),
+    ("Namibia from €625! Flights from Vienna", None),
+    ("Nice deal! Flights from Munich to Tokyo", "far_east"),
+])
+def test_destination_region(text, region):
+    assert destination_region(text) == region
+
+
+FEED = b"""<?xml version="1.0"?><rss><channel>
+<item><title>Flights from Istanbul to Seoul for 7.450 TL</title><link>https://x/flight-deals/europe/a/</link>
+  <guid>a</guid><category>Europe</category></item>
+<item><title>Flights from Frankfurt to Seoul from &#8364;499</title><link>https://x/flight-deals/europe/b/</link>
+  <guid>b</guid></item>
+<item><title>ERROR FARE: Vienna to Bangkok</title><link>https://x/flight-deals/europe/c/</link><guid>c</guid></item>
+<item><title>4* hotel in Rome for &#8364;29/double</title><link>https://x/hotel/d/</link><guid>d</guid>
+  <category>Hotel</category></item>
+<item><title>Flights from Munich to Rome for &#8364;19</title><link>https://x/flight-deals/europe/e/</link><guid>e</guid></item>
+</channel></rss>"""
+
+
+def test_feed_rules():
+    deals = {d.id: d for d in feeds.parse("Fly4free", FEED, {"EUR": 1.0, "TRY": 55.5})}
+    assert "d" not in deals  # hotels are skipped
+    caps = {"far_east": 450, "europe": 40}
+    alert = {i for i, d in deals.items() if feeds.worth_alerting(d, caps)}
+    # 134 EUR to Seoul: yes; 499 EUR: over the cap; error fare without a price: yes; 19 EUR in Europe: yes
+    assert alert == {"a", "c", "e"}
+    assert deals["c"].error_fare and deals["c"].price_eur is None
+
+
+def test_unusually_cheap_needs_history_and_a_real_drop():
+    history = [600, 620, 580, 610, 590, 605]
+    assert prices.is_unusually_cheap(300, history[:3], 0.4, 6) == (False, None)  # not enough history yet
+    cheap, usual = prices.is_unusually_cheap(350, history, 0.4, 6)
+    assert cheap and usual == 602.5
+    assert not prices.is_unusually_cheap(400, history, 0.4, 6)[0]  # 34% below: not enough
+    # One earlier odd price does not move "usual" much (median, not mean)
+    assert prices.is_unusually_cheap(350, history + [5000], 0.4, 6)[1] == 605
+
+
+def test_months_wrap_the_year():
+    assert prices.months(3, date(2026, 11, 20)) == ["2026-11", "2026-12", "2027-01"]

@@ -1,0 +1,35 @@
+name: check fares
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours (UTC)
+  workflow_dispatch:          # "Run workflow" button for a manual check
+
+permissions:
+  contents: write             # to save state/ (alerts sent, price history)
+
+concurrency:
+  group: check-fares
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check deal sites and routes, send alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: python -m fare_alert.main
+      - name: Save state
+        run: |
+          git config user.name "fare-alert"
+          git config user.email "fare-alert@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || (git commit -q -m "Update state" && git pull -q --rebase && git push -q)
