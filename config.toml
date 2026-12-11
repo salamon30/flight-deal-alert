@@ -26,8 +26,9 @@ elsewhere = 250
 out_from = ["MUC", "FMM", "NUE", "FRA", "BER", "VIE", "SZG", "PRG", "BUD", "ZRH",
             "IST", "SAW", "ESB", "ADB", "AYT"]
 # One-way flights from everywhere to these airports (e.g. Tokyo -> Istanbul), with caps
-# at `one_way_share` of the round-trip caps
-home_to = ["IST", "SAW", "MUC"]
+# at `one_way_share` of the round-trip caps. Any of them is a few hours from Regensburg by
+# train or bus, so a cheap flight into Prague is as good as one into Munich.
+home_to = ["IST", "SAW", "MUC", "FMM", "NUE", "PRG", "VIE", "SZG", "FRA"]
 one_way_share = 0.5
 months_ahead = 6
 drop_vs_usual = 0.40
