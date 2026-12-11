@@ -1,7 +1,23 @@
 {
 "deals": {
 "https://www.fly4free.com/?p=784512": 1796987011,
+"https://www.fly4free.com/?p=784579": 1796990196,
+"https://www.fly4free.com/?p=784762": 1796990196,
+"https://www.fly4free.com/?p=784853": 1796990196,
 "https://www.fly4free.com/?p=785076": 1796987011
 },
-"fares": {}
+"fares": {
+"to:RAK": {
+"price": 43.0,
+"t": 1796990196
+},
+"to:SCO": {
+"price": 143.0,
+"t": 1796990196
+},
+"to:URC": {
+"price": 237.0,
+"t": 1796990196
+}
+}
 }
