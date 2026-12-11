@@ -103,3 +103,22 @@ def test_region_of_country():
 
 def test_months_wrap_the_year():
     assert prices.months(3, date(2026, 11, 20)) == ["2026-11", "2026-12", "2027-01"]
+
+
+def test_check_skips_domestic_and_halves_caps_for_flights_home(monkeypatch):
+    def fake(code, month, token, home=False):
+        f = prices.Fare
+        if home:  # one-way to IST: Tokyo 90 EUR (under 0.6 x 450 x 0.5 = 135), Ankara 5 EUR (domestic)
+            return [f("TYO", "IST", month, 90, "", None, "TK", 0, "", True),
+                    f("ANK", "IST", month, 5, "", None, "TK", 0, "", True)]
+        return [f("MUC", "SEL", month, 200, "", "", "OZ", 1, "")]  # 200 > 270? no: 200 < 270 -> alert
+
+    monkeypatch.setattr(prices, "cheapest_everywhere", fake)
+    cities = {"TYO": {"country": "JP"}, "IST": {"country": "TR"}, "ANK": {"country": "TR"},
+              "MUC": {"country": "DE"}, "SEL": {"country": "KR"}}
+    cfg = {**CFG, "out_from": ["MUC"], "home_to": ["IST"], "months_ahead": 1, "one_way_share": 0.5}
+    history = {}
+    alerts, problems = prices.check(cfg, "token", history, {"far_east": 450, "europe": 40}, cities, pause=0)
+    assert problems == []
+    assert sorted((a.far_end, a.fare.one_way) for a in alerts) == [("SEL", False), ("TYO", True)]
+    assert not any(k.startswith("ANK") for k in history)  # domestic: not even recorded

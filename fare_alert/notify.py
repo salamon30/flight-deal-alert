@@ -11,8 +11,8 @@ REGION_NAME = {
     "oceania": "Avustralya / Okyanusya",
     "south_america": "Güney Amerika",
     "north_america": "Kuzey Amerika / Karayipler",
-    "middle_east_africa_india": "Körfez / Afrika / Hindistan",
-    "near_east": "Kuzey Afrika / Yakın Doğu",
+    "middle_east_africa_india": "Afrika / Hindistan / Hint Okyanusu",
+    "near_east": "Kuzey Afrika / Orta Doğu / Orta Asya",
     "europe": "Avrupa / Türkiye",
     "elsewhere": "Diğer",
 }
@@ -43,7 +43,8 @@ def fare_message(alert, cities: dict, also: list = ()) -> str:
     else:
         head, compare = "⚠️ <b>Çok ucuz</b>", "Bu bölge için çok düşük bir fiyat\n"
     return (f"{head} · {REGION_NAME.get(alert.region, '')}\n"
-            f"<b>{city(f.origin)} → {city(f.destination)}</b> gidiş-dönüş <b>€{f.price_eur:,.0f}</b>\n"
+            f"<b>{city(f.origin)} → {city(f.destination)}</b> {'tek yön' if f.one_way else 'gidiş-dönüş'} "
+            f"<b>€{f.price_eur:,.0f}</b>\n"
             f"{compare}"
             f"📅 {dates} · {f.airline} · {stops}\n"
             f"{_also(also)}"
@@ -52,10 +53,13 @@ def fare_message(alert, cities: dict, also: list = ()) -> str:
 
 
 def _also(others: list) -> str:
-    """Other cheap fares to the same destination: "Ayrıca: IST 2027-02 €140, SAW 2027-03 €150 (+3)"."""
+    """Other cheap fares for the same city: "Ayrıca: IST 2027-02 €140, SAW 2027-03 €150 (+3)"."""
     if not others:
         return ""
-    shown = ", ".join(f"{a.fare.origin} {a.fare.month} €{a.fare.price_eur:,.0f}" for a in others[:4])
+    def near(a) -> str:  # the home-side airport: destination of a flight home, origin of a round trip
+        return a.fare.destination if a.fare.one_way else a.fare.origin
+
+    shown = ", ".join(f"{near(a)} {a.fare.month} €{a.fare.price_eur:,.0f}" for a in others[:4])
     more = f" (+{len(others) - 4})" if len(others) > 4 else ""
     return f"➕ Ayrıca: {shown}{more}\n"
 

@@ -37,15 +37,16 @@ REGIONS = {
     "near_east": [
         "jordan", "jordanien", "amman", "israel", "tel aviv", "lebanon", "libanon", "beirut", "egypt",
         "ägypten", "cairo", "kairo", "hurghada", "sharm", "marsa alam", "morocco", "marokko", "marrakech",
-        "marrakesch", "agadir", "fes", "tunisia", "tunesien", "djerba", "algeria", "algerien",
+        "marrakesch", "agadir", "fes", "tunisia", "tunesien", "djerba", "algeria", "algerien", "dubai",
+        "abu dhabi", "emirates", "emirate", "oman", "muscat", "maskat", "qatar", "katar", "doha", "kuwait",
+        "uzbekistan", "usbekistan", "kazakhstan", "kasachstan", "almaty",
     ],
     "middle_east_africa_india": [
         "india", "indien", "mumbai", "delhi", "goa", "kerala", "sri lanka", "colombo", "maldives", "malediven",
-        "nepal", "kathmandu", "dubai", "abu dhabi", "emirates", "emirate", "oman", "muscat", "maskat", "qatar",
-        "katar", "doha", "south africa", "südafrika", "cape town", "kapstadt", "johannesburg",
+        "nepal", "kathmandu", "south africa", "südafrika", "cape town", "kapstadt", "johannesburg",
         "kenya", "kenia", "nairobi", "zanzibar", "sansibar", "tanzania", "tansania", "mauritius", "seychelles",
-        "seychellen", "namibia", "cape verde", "kap verde", "madagascar", "madagaskar", "uzbekistan",
-        "usbekistan", "africa", "afrika",
+        "seychellen", "namibia", "cape verde", "kap verde", "madagascar", "madagaskar", "africa",
+        "afrika",
     ],
     "europe": [
         "turkey", "türkei", "türkiye", "istanbul", "antalya", "izmir", "ankara", "bodrum", "dalaman", "trabzon",
@@ -102,10 +103,11 @@ COUNTRIES = {
     "south_america": "BR AR CL PE CO EC UY BO PY VE GY SR",
     "north_america": "US CA MX CU JM DO HT BS BB AW CW BQ SX CR PA PR GP MQ TT LC GD AG KN VC KY TC VG VI "
                      "GT BZ HN NI SV BM DM",
-    "near_east": "MA TN DZ EG JO IL LB LY",
-    "middle_east_africa_india": "IN LK MV NP BD PK AE OM QA BH KW SA ZA KE TZ MU SC NA CV MG UZ KZ KG TJ TM ET NG "
-                                "GH SN RW UG ZW ZM BW MZ IR IQ RE YT GM CI CM AO AF GN BF BJ ML BI SD TG GQ ER DJ "
-                                "TD SO NE SS SL ST MR",
+    # Short and medium haul from Europe and Turkey: North Africa, Middle East, Gulf, Central Asia
+    "near_east": "MA TN DZ EG JO IL LB LY IQ IR SY KW AE OM QA BH SA UZ KZ KG TJ TM AF",
+    # Long haul: South Asia, Africa south of the Sahara, Indian Ocean islands
+    "middle_east_africa_india": "IN LK MV NP BD PK ZA KE TZ MU SC NA CV MG ET NG GH SN RW UG ZW ZM BW MZ RE YT "
+                                "GM CI CM AO GN BF BJ ML BI SD TG GQ ER DJ TD SO NE SS SL ST MR",
     "europe": "AL AD AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GI GR HR HU IE IS IT LI LT LU LV MC MD ME "
               "MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK TR GE AM AZ SJ "
               "NY AB",  # NY: Northern Cyprus and AB: Abkhazia in Travelpayouts' city list

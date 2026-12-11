@@ -56,16 +56,16 @@ def main() -> None:
     token = os.getenv("TRAVELPAYOUTS_TOKEN")
     if token:
         cities = prices.load_cities()
-        alerts, more = prices.check(cfg["prices"]["origins"], token, history, cfg["prices"], caps, cities)
+        alerts, more = prices.check(cfg["prices"], token, history, caps, cities)
         problems += more
         print(f"price tracking: {len(history)} routes known, {len(alerts)} cheap fare(s) found")
-        # One message per destination (its cheapest fare; other origins and months listed in it).
-        # A destination is alerted again only if its price fell by another 5%.
-        by_destination: dict[str, list] = {}
+        # One message per far-away city and direction (its cheapest fare; other airports and months
+        # listed in it). It is alerted again only if its price fell by another 5%.
+        groups: dict[str, list] = {}
         for a in sorted(alerts, key=lambda a: a.fare.price_eur):
-            by_destination.setdefault(a.fare.destination, []).append(a)
-        for dest, group in by_destination.items():
-            best, key = group[0], f"to:{dest}"
+            groups.setdefault(("from:" if a.fare.one_way else "to:") + a.far_end, []).append(a)
+        for key, group in groups.items():
+            best = group[0]
             if key in fares and best.fare.price_eur > 0.95 * fares[key]["price"]:
                 continue
             if notify.send(notify.fare_message(best, cities, also=group[1:])):

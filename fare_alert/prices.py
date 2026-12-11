@@ -1,7 +1,10 @@
-"""Own price tracking with the Travelpayouts (Aviasales) Data API: from each origin to everywhere.
+"""Own price tracking with the Travelpayouts (Aviasales) Data API, in two directions:
 
-One request per origin and month returns the cheapest round trip to every destination that
-Aviasales users searched in the last 48 hours (about 170 destinations from Munich). These are
+- out: round trips from each home-area airport to everywhere;
+- home: one-way flights from everywhere to a few home airports (Tokyo -> Istanbul for 90 EUR).
+
+One request per airport and month returns the cheapest fare for every route that Aviasales users
+searched in the last 48 hours (about 170 destinations from Munich, 350 origins to Istanbul). These are
 cached prices, not live airline quotes: enough to notice that a route became unusually cheap;
 the price is confirmed on the booking site before buying anyway.
 
@@ -35,6 +38,7 @@ class Fare:
     airline: str
     transfers: int
     link: str
+    one_way: bool = False
 
 
 @dataclass
@@ -42,6 +46,7 @@ class Alert:
     fare: Fare
     usual: float | None  # None: alerted on the absolute rule, before the route has a history
     region: str
+    far_end: str  # the city that is not "home": destination of a round trip, origin of a flight home
 
 
 def months(n: int, today: date | None = None) -> list[str]:
@@ -68,21 +73,22 @@ def load_cities() -> dict[str, dict]:
         return {}
 
 
-def cheapest_everywhere(origin: str, month: str, token: str) -> list[Fare]:
-    params = {"origin": origin, "departure_at": month, "one_way": "false", "unique": "true",
-              "sorting": "price", "currency": "eur", "limit": 1000}
+def cheapest_everywhere(code: str, month: str, token: str, home: bool = False) -> list[Fare]:
+    """Round trips from `code` to everywhere, or (home=True) one-way flights from everywhere to `code`."""
+    params = {"departure_at": month, "unique": "true", "sorting": "price", "currency": "eur", "limit": 1000,
+              "one_way": "true" if home else "false", ("destination" if home else "origin"): code}
     data = _get(f"{API}?{urllib.parse.urlencode(params)}", token)
     if not data.get("success"):
-        raise RuntimeError(f"Travelpayouts error for {origin} {month}: {str(data)[:200]}")
-    return [Fare(origin=origin, destination=d["destination"], month=month, price_eur=float(d["price"]),
-                 departure_at=d.get("departure_at", ""), return_at=d.get("return_at"),
+        raise RuntimeError(f"Travelpayouts error for {code} {month}: {str(data)[:200]}")
+    return [Fare(origin=d["origin"], destination=d["destination"], month=month, price_eur=float(d["price"]),
+                 departure_at=d.get("departure_at", ""), return_at=None if home else d.get("return_at"),
                  airline=d.get("airline", ""), transfers=int(d.get("transfers") or 0),
-                 link="https://www.aviasales.com" + d.get("link", ""))
+                 link="https://www.aviasales.com" + d.get("link", ""), one_way=home)
             for d in data.get("data", []) if d.get("price")]
 
 
-def route_key(origin: str, destination: str, month: str) -> str:
-    return f"{origin}-{destination}-{month}"
+def route_key(fare: Fare) -> str:
+    return f"{fare.origin}-{fare.destination}-{fare.month}" + ("-ow" if fare.one_way else "")
 
 
 def judge(price: float, history: list[float], cap: float | None, cfg: dict) -> tuple[bool, float | None]:
@@ -100,25 +106,39 @@ def judge(price: float, history: list[float], cap: float | None, cfg: dict) -> t
     return price <= (1 - cfg["drop_vs_usual"]) * usual and price <= cfg["cap_factor"] * cap, usual
 
 
-def check(origins: list[str], token: str, history: dict, cfg: dict, caps: dict, cities: dict,
+def check(cfg: dict, token: str, history: dict, caps: dict, cities: dict,
           pause: float = 0.5) -> tuple[list[Alert], list[str]]:
-    """Alerts, and problems met. Records every price in `history` (route key -> recent prices)."""
+    """Alerts, and problems met. Records every price in `history` (route key -> recent prices).
+    Domestic routes are skipped: "Ankara -> Istanbul for 20 EUR" is not what this is for."""
     alerts, problems = [], []
-    for origin in origins:
+    jobs = [(code, False) for code in cfg["out_from"]] + [(code, True) for code in cfg["home_to"]]
+    for code, home in jobs:
         for month in months(cfg["months_ahead"]):
-            try:
-                fares = cheapest_everywhere(origin, month, token)
-            except Exception as e:  # noqa: BLE001 - one failed request must not stop the run
-                problems.append(f"{origin} {month}: {type(e).__name__}: {e}")
+            fares = None
+            for attempt in (1, 2):  # one retry: timeouts happen
+                try:
+                    fares = cheapest_everywhere(code, month, token, home)
+                    break
+                except Exception as e:  # noqa: BLE001 - one failed request must not stop the run
+                    if attempt == 2:
+                        problems.append(f"{code} {month}: {type(e).__name__}: {e}")
+                finally:
+                    time.sleep(pause * attempt)
+            if fares is None:
                 continue
-            finally:
-                time.sleep(pause)
             for fare in fares:
-                region = region_of_country(cities.get(fare.destination, {}).get("country", ""))
-                key = route_key(fare.origin, fare.destination, month)
+                far_end, near_end = (fare.origin, fare.destination) if home else (fare.destination, fare.origin)
+                country = cities.get(far_end, {}).get("country", "")
+                if not country or country == cities.get(near_end, {}).get("country"):
+                    continue
+                region = region_of_country(country)
+                cap = caps.get(region)
+                if cap is not None and home:
+                    cap *= cfg["one_way_share"]  # one way costs about half a round trip
+                key = route_key(fare)
                 past = history.get(key, [])
-                ok, usual = judge(fare.price_eur, past, caps.get(region), cfg)
+                ok, usual = judge(fare.price_eur, past, cap, cfg)
                 history[key] = (past + [fare.price_eur])[-KEEP:]
                 if ok:
-                    alerts.append(Alert(fare, usual, region))
+                    alerts.append(Alert(fare, usual, region, far_end))
     return alerts, problems

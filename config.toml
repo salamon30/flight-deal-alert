@@ -22,7 +22,13 @@ elsewhere = 250
 #    `cap_factor` x the region's cap above (e.g. Far East: 1.5 x 450 = 675 EUR); OR
 #  - a fare under `error_fare_factor` x the region's cap (e.g. Far East: 0.6 x 450 = 270 EUR),
 #    alerted even before the route has a history.
-origins = ["MUC", "NUE", "FRA", "VIE", "IST", "SAW"]
+# Round trips from these airports to everywhere: within reach of Regensburg, and Turkey
+out_from = ["MUC", "FMM", "NUE", "FRA", "BER", "VIE", "SZG", "PRG", "BUD", "ZRH",
+            "IST", "SAW", "ESB", "ADB", "AYT"]
+# One-way flights from everywhere to these airports (e.g. Tokyo -> Istanbul), with caps
+# at `one_way_share` of the round-trip caps
+home_to = ["IST", "SAW", "MUC"]
+one_way_share = 0.5
 months_ahead = 6
 drop_vs_usual = 0.40
 min_history = 12
