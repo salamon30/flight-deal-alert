@@ -62,7 +62,8 @@ def _also(others: list) -> str:
     if not others:
         return ""
     def near(a) -> str:  # the home-side airport: destination of a flight home, origin of a round trip
-        return a.fare.destination_airport if a.fare.one_way else a.fare.origin_airport
+        f = a.fare
+        return (f.destination_airport or f.destination) if f.one_way else (f.origin_airport or f.origin)
 
     shown = ", ".join(f"{near(a)} {a.fare.month} €{a.fare.price_eur:,.0f}" for a in others[:4])
     more = f" (+{len(others) - 4})" if len(others) > 4 else ""

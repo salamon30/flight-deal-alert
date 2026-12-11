@@ -198,3 +198,53 @@ def test_check_reports_missing_city_list():
     from fare_alert.prices import check
     alerts, problems = check({}, "t", {}, {}, cities={})
     assert alerts == [] and "city list" in problems[0]
+
+
+# --- second review (2026-12-11) ---
+
+@pytest.mark.parametrize("text, region", [
+    ("How to fly from Poland to Mexico for €290", "north_america"),
+    ("Ready to fly from Germany to Tokyo for €400", "far_east"),
+    ("Time to escape from Vienna to New York for €290", "north_america"),
+    ("Back to school! Flights from Frankfurt to Bangkok for €420", "far_east"),
+    ("Vienna to Bali (return to Munich) for €390", "far_east"),
+    ("Munich to Tokyo! Book up to May 2027 for €350", "far_east"),
+])
+def test_destination_ignores_to_before_the_route(text, region):
+    assert destination_region(text) == region
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("One-way flights from Frankfurt to New York for €199", (199.0, "EUR", True)),
+    ("One-Way-Flüge nach New York ab 199€", (199.0, "EUR", True)),
+    ("Flights to Tokyo from €137 (one-way) or €260 (return)", (260.0, "EUR", False)),
+    ("Flüge nach New York ab 370€ einfach genial!", (370.0, "EUR", False)),
+    ("Bangkok for €250 single-stop", (250.0, "EUR", False)),
+])
+def test_choose_price_reads_one_way_labels(text, expected):
+    assert choose_price(text) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("USA$300", [(300.0, "USD")]),
+    ("NYC$300", [(300.0, "USD")]),
+    ("ab 399 eur", [(399.0, "EUR")]),
+    ("for 450 usd", [(450.0, "USD")]),
+    ("only 7450 tl", [(7450.0, "TRY")]),
+])
+def test_currency_prefixes_and_lowercase_codes(text, expected):
+    assert find_prices(text) == expected
+
+
+def test_one_alert_remembers_the_cheapest_price_per_key(monkeypatch, tmp_path):
+    from fare_alert import main as m
+    from fare_alert.prices import Alert
+    cities = {"FMM": {"country": "DE"}, "NUE": {"country": "DE"}, "RAK": {"country": "MA"}}
+
+    def fare(origin, price):
+        return Fare(origin, "RAK", "2027-01", price, "2027-01-10", "2027-01-17", "FR", 0, "x",
+                    origin_airport=origin, destination_airport="RAK")
+
+    alerts = [Alert(fare("FMM", 40), None, "near_east", "RAK"), Alert(fare("NUE", 47), None, "near_east", "RAK")]
+    fares = m.record_alerts({}, [a for a in alerts], cities, now=1)
+    assert fares == {"to:RAK:DE:2027-01": {"t": 1, "price": 40}}

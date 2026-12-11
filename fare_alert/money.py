@@ -10,10 +10,13 @@ FALLBACK_RATES = {"EUR": 1.0, "USD": 1.09, "GBP": 0.83, "TRY": 55.5, "PLN": 4.46
                   "CHF": 0.93, "CAD": 1.5, "AUD": 1.65, "NZD": 1.85}
 
 # Symbols, and dollar prefixes: "CA$450" is Canadian, not US dollars
-_SYMBOL = r"(?P<sym>(?:US|CA|C|AU|A|NZ)?\$|€|£|₺)"
+# A dollar prefix counts only as a whole word: "USA$300" and "NYC$300" are plain dollars
+_SYMBOL = r"(?P<sym>(?<![A-Za-z])(?:US|CA|C|AU|A|NZ)\$|\$|€|£|₺)"
 # Words are matched case-sensitively and as whole words, so "aircraft 787" is not 787 forints
 # and "Try 2 airlines" is not 2 lira
-_WORD = r"(?P<word>EUR|GBP|USD|TRY|PLN|CZK|CHF|HUF|CAD|AUD|NZD|Euro|EURO|euro|TL|Ft|zł|Kč)"
+# (lower-case codes too, except "try" and "ft", which are ordinary words)
+_WORD = (r"(?P<word>EUR|GBP|USD|TRY|PLN|CZK|CHF|HUF|CAD|AUD|NZD|Euro|EURO|euro|TL|Ft|zł|Kč"
+         r"|eur|gbp|usd|pln|czk|chf|huf|cad|aud|nzd|tl)")
 SYMBOLS = {"$": "USD", "US$": "USD", "CA$": "CAD", "C$": "CAD", "AU$": "AUD", "A$": "AUD", "NZ$": "NZD",
            "€": "EUR", "£": "GBP", "₺": "TRY", "Euro": "EUR", "EURO": "EUR", "euro": "EUR", "TL": "TRY",
            "Ft": "HUF", "zł": "PLN", "Kč": "CZK"}
@@ -30,7 +33,7 @@ def _number(s: str) -> float:
 
 def _currency(m: re.Match) -> str:
     unit = m.group("sym") or m.group("word")
-    return SYMBOLS.get(unit, unit)
+    return SYMBOLS.get(unit, "TRY" if unit == "tl" else unit.upper())
 
 
 def find_prices_at(text: str) -> list[tuple[int, int, float, str]]:

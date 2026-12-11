@@ -88,8 +88,11 @@ def destination_parts(text: str) -> list[str]:
     "Munich to Tokyo! Book up to May" is Tokyo; "up to" is not a direction at all."""
     text = re.sub(r"\bup to\b", " ", text, flags=re.I)
     parts = re.split(r"\b(?:to|nach)\b", text, flags=re.I)
-    before_from = re.split(r"\b(?:from|ab|von)\b", text, maxsplit=1, flags=re.I)[0]
-    return parts[1:] + [before_from]
+    from_word = re.compile(r"\b(?:from|ab|von)\b", re.I)
+    # Each piece ends where an origin starts: in "How to fly from Poland to Mexico" the piece after
+    # the first "to" is "fly from Poland"; cut at "from", it names nothing, and "Mexico" wins.
+    pieces = [from_word.split(p, maxsplit=1)[0] for p in parts[1:]]
+    return pieces + [from_word.split(text, maxsplit=1)[0]]
 
 
 def destination_region(text: str) -> str | None:

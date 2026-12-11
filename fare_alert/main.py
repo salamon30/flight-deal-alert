@@ -38,6 +38,20 @@ def alert_key(a, cities: dict) -> str:
     return f"{'from' if a.fare.one_way else 'to'}:{a.far_end}:{country}:{a.fare.month}"
 
 
+def record_alerts(fares: dict, group: list, cities: dict, now: int) -> dict:
+    """Remembers what was sent: the cheapest price per key. Two airports of one country can share a
+    key (Memmingen 40 EUR, Nuremberg 47 EUR to Marrakech): keeping 47 would make 40 look like a new
+    5% drop on the next run and send the same alert again."""
+    sent_now: dict[str, float] = {}
+    for a in group:
+        key = alert_key(a, cities)
+        if key not in sent_now or a.fare.price_eur < sent_now[key]:
+            sent_now[key] = a.fare.price_eur
+    for key, price in sent_now.items():
+        fares[key] = {"t": now, "price": price}
+    return fares
+
+
 def main() -> None:
     dry = "--dry-run" in sys.argv
     if dry:
@@ -82,8 +96,7 @@ def main() -> None:
         for group in groups.values():
             if notify.send(notify.fare_message(group[0], cities, also=group[1:])):
                 sent += 1
-                for a in group:
-                    fares[alert_key(a, cities)] = {"t": now, "price": a.fare.price_eur}
+                record_alerts(fares, group, cities, now)
     else:
         problems.append("TRAVELPAYOUTS_TOKEN not set: own price tracking skipped")
 

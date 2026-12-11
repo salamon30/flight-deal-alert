@@ -37,8 +37,13 @@ def _text(s: str | None) -> str:
 NOT_FLIGHT = re.compile(r"\bp\.p\.|\bnights?\b|hotel|cruise|kreuzfahrt|nächte|all inclusive|gutschein|voucher", re.I)
 
 
-ONE_WAY = re.compile(r"\s*(?:one[- ]?way|oneway|single|einfach|one-way)", re.I)
-RETURN = re.compile(r"\s*(?:return|round[- ]?trip|r/t|hin und zurück|hin- und rückflug|retour)", re.I)
+# Not "single" ("single-stop") or a bare "einfach" ("einfach genial" = simply great)
+_ONE_WAY = r"one[- ]?way|oneway|einfache strecke|nur hinflug"
+_RETURN = r"return|round[- ]?trip|r/t|hin und zurück|hin- und rückflug|retour"
+ONE_WAY = re.compile(r"[\s(\[]*(?:" + _ONE_WAY + r")\b", re.I)  # right after a price, "(one-way)" too
+RETURN = re.compile(r"[\s(\[]*(?:" + _RETURN + r")\b", re.I)
+ONE_WAY_ANYWHERE = re.compile(r"\b(?:" + _ONE_WAY + r")", re.I)
+RETURN_ANYWHERE = re.compile(r"\b(?:" + _RETURN + r")\b", re.I)
 
 
 def choose_price(text: str) -> tuple[float, str, bool] | None:
@@ -54,6 +59,8 @@ def choose_price(text: str) -> tuple[float, str, bool] | None:
     if not labelled:
         return None
     rank, amount, cur = min(labelled, key=lambda x: x[0])  # stable: first price of the best rank
+    if rank == 1 and ONE_WAY_ANYWHERE.search(text) and not RETURN_ANYWHERE.search(text):
+        return amount, cur, True  # "One-way flights from Frankfurt to New York for €199"
     return amount, cur, rank == 2
 
 

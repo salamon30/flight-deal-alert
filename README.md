@@ -10,7 +10,7 @@ A Telegram message when a flight anywhere becomes very cheap, error fares includ
 > - **What:** watches ~18,000 routes every 3 hours (round trips from 15 airports to everywhere, one-way flights home from everywhere) plus two deal sites, and sends a Telegram message only when a fare is unusually cheap.
 > - **How "unusually cheap" is decided:** each route's own median price, learned from its history, combined with an absolute cap per region, so a 2,000 € route falling to 1,200 € does not count as a deal.
 > - **Tuned on live data, not guessed:** a first dry run flagged 60 fares; most were ordinary short-haul prices and the same city repeated across months. An absolute cap per region and grouping by city cut that to 3, all genuinely cheap; after adding more airports, moving the Gulf and Central Asia to the short-haul caps cut first-run messages from 9 to 4.
-> - **Stack:** Python standard library only (no dependencies), GitHub Actions (cron + cache), Telegram Bot API, Travelpayouts Data API, ECB exchange rates. 45 tests.
+> - **Stack:** Python standard library only (no dependencies), GitHub Actions (cron + cache), Telegram Bot API, Travelpayouts Data API, ECB exchange rates. 62 tests.
 
 <p align="center"><img src="docs/alert.png" alt="Telegram alert: Istanbul to South Korea, 260 EUR return, from Fly4free" width="360"></p>
 
