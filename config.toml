@@ -2,10 +2,16 @@
 # Other currencies are converted with the European Central Bank's daily rates.
 
 [deals]
-# Deal sites: alert when the destination is in a watched region and the price is
-# at or under that region's cap, or always when the post says it is an error fare.
-far_east_max_eur = 450
-europe_max_eur = 40
+# Deal sites: alert when the price is at or under the destination region's cap,
+# or always when the post says it is an error fare. Delete a line to stop watching a region.
+[deals.max_eur]
+far_east = 450
+oceania = 650
+south_america = 450
+north_america = 300
+middle_east_africa_india = 250
+europe = 40
+elsewhere = 250
 
 [prices]
 # Own price tracking (needs TRAVELPAYOUTS_TOKEN): alert when the cheapest fare for a

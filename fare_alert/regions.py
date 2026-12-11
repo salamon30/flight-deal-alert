@@ -1,36 +1,74 @@
-"""Words that place a deal in a watched region, in English (Fly4free) and German (Urlaubspiraten)."""
+"""Words that place a deal's destination in a region, in English (Fly4free) and German (Urlaubspiraten).
+Each region has its own price cap in config.toml; a destination in no list falls under "elsewhere"."""
 
 import re
 
-FAR_EAST = [
-    "japan", "tokyo", "osaka", "kyoto", "sapporo", "okinawa", "korea", "südkorea", "seoul", "busan", "jeju",
-    "china", "beijing", "peking", "shanghai", "guangzhou", "shenzhen", "chengdu", "chongqing", "hainan", "sanya",
-    "hong kong", "hongkong", "macau", "taiwan", "taipei", "thailand", "bangkok", "phuket", "krabi", "koh samui",
-    "chiang mai", "vietnam", "hanoi", "ho chi minh", "saigon", "da nang", "phu quoc", "cambodia", "kambodscha",
-    "laos", "malaysia", "kuala lumpur", "langkawi", "penang", "borneo", "singapore", "singapur", "indonesia",
-    "indonesien", "bali", "jakarta", "lombok", "philippines", "philippinen", "manila", "cebu", "boracay",
-    "asia", "asian", "asien",
-]
+REGIONS = {
+    "far_east": [
+        "japan", "tokyo", "osaka", "kyoto", "sapporo", "okinawa", "korea", "südkorea", "seoul", "busan", "jeju",
+        "china", "beijing", "peking", "shanghai", "guangzhou", "shenzhen", "chengdu", "chongqing", "hainan",
+        "sanya", "hong kong", "hongkong", "macau", "taiwan", "taipei", "thailand", "bangkok", "phuket", "krabi",
+        "koh samui", "chiang mai", "vietnam", "hanoi", "ho chi minh", "saigon", "da nang", "phu quoc", "cambodia",
+        "kambodscha", "laos", "malaysia", "kuala lumpur", "langkawi", "penang", "borneo", "singapore", "singapur",
+        "indonesia", "indonesien", "bali", "jakarta", "lombok", "philippines", "philippinen", "manila", "cebu",
+        "boracay", "asia", "asian", "asien",
+    ],
+    "oceania": [
+        "australia", "australien", "sydney", "melbourne", "brisbane", "perth", "adelaide", "cairns",
+        "new zealand", "neuseeland", "auckland", "christchurch", "queenstown", "fiji", "tahiti", "polynesia",
+        "polynesien",
+    ],
+    "south_america": [
+        "south america", "südamerika", "latin america", "lateinamerika", "brazil", "brasilien", "rio de janeiro",
+        "são paulo", "sao paulo", "salvador", "fortaleza", "argentina", "argentinien", "buenos aires", "chile",
+        "santiago de chile", "peru", "lima", "colombia", "kolumbien", "bogota", "bogotá", "medellin", "medellín",
+        "cartagena", "ecuador", "quito", "galapagos", "uruguay", "montevideo", "bolivia", "bolivien", "patagonia",
+        "patagonien",
+    ],
+    "north_america": [
+        "usa", "u.s.", "united states", "america", "amerika", "new york", "nyc", "los angeles", "san francisco",
+        "california", "kalifornien", "chicago", "boston", "washington", "miami", "orlando", "florida", "seattle",
+        "portland", "las vegas", "hawaii", "honolulu", "denver", "dallas", "houston", "atlanta", "canada",
+        "kanada", "toronto", "vancouver", "montreal", "calgary", "mexico", "mexiko", "cancun", "cancún",
+        "puerto vallarta", "caribbean", "karibik", "cuba", "kuba", "havana", "jamaica", "jamaika",
+        "dominican", "dominikanische", "punta cana", "curaçao", "curacao", "aruba", "barbados", "bahamas",
+        "costa rica", "panama", "guadeloupe", "martinique",
+    ],
+    "middle_east_africa_india": [
+        "india", "indien", "mumbai", "delhi", "goa", "kerala", "sri lanka", "colombo", "maldives", "malediven",
+        "nepal", "kathmandu", "dubai", "abu dhabi", "emirates", "emirate", "oman", "muscat", "maskat", "qatar",
+        "katar", "doha", "jordan", "jordanien", "amman", "israel", "tel aviv", "egypt", "ägypten", "cairo",
+        "kairo", "hurghada", "sharm", "marsa alam", "morocco", "marokko", "marrakech", "marrakesch", "agadir",
+        "tunisia", "tunesien", "djerba", "south africa", "südafrika", "cape town", "kapstadt", "johannesburg",
+        "kenya", "kenia", "nairobi", "zanzibar", "sansibar", "tanzania", "tansania", "mauritius", "seychelles",
+        "seychellen", "namibia", "cape verde", "kap verde", "madagascar", "madagaskar", "uzbekistan",
+        "usbekistan", "africa", "afrika",
+    ],
+    "europe": [
+        "turkey", "türkei", "türkiye", "istanbul", "antalya", "izmir", "ankara", "bodrum", "dalaman", "trabzon",
+        "germany", "deutschland", "munich", "münchen", "nuremberg", "nürnberg", "berlin", "frankfurt", "hamburg",
+        "austria", "österreich", "vienna", "wien", "switzerland", "schweiz", "zurich", "zürich", "italy",
+        "italien", "rome", "rom", "milan", "mailand", "venice", "venedig", "naples", "neapel", "sicily",
+        "sizilien", "sardinia", "sardinien", "spain", "spanien", "barcelona", "madrid", "malaga", "seville",
+        "sevilla", "mallorca", "majorca", "ibiza", "valencia", "canary", "kanaren", "tenerife", "teneriffa",
+        "gran canaria", "lanzarote", "fuerteventura", "portugal", "lisbon", "lissabon", "porto", "madeira",
+        "azores", "azoren", "france", "frankreich", "paris", "nizza", "greece", "griechenland", "athens", "athen",
+        "crete", "kreta", "rhodes", "rhodos", "santorini", "croatia", "kroatien", "split", "dubrovnik",
+        "netherlands", "amsterdam", "belgium", "brussels", "uk", "london", "edinburgh", "dublin", "ireland",
+        "irland", "prague", "prag", "budapest", "poland", "polen", "warsaw", "warschau", "krakow", "krakau",
+        "copenhagen", "kopenhagen", "stockholm", "oslo", "helsinki", "iceland", "reykjavik", "norway",
+        "norwegen", "lapland", "lappland", "sweden", "schweden", "finland", "finnland", "malta", "cyprus",
+        "zypern", "bucharest", "bukarest", "sofia", "belgrade", "belgrad", "albania", "albanien", "tirana",
+        "montenegro", "tbilisi", "tiflis", "batumi", "baku", "yerevan", "jerewan", "europe", "europa",
+    ],
+}
 
-EUROPE = [
-    "turkey", "türkei", "türkiye", "istanbul", "antalya", "izmir", "ankara", "bodrum", "dalaman", "trabzon",
-    "germany", "deutschland", "munich", "münchen", "nuremberg", "nürnberg", "berlin", "frankfurt", "hamburg",
-    "austria", "österreich", "vienna", "wien", "switzerland", "schweiz", "zurich", "zürich", "italy", "italien",
-    "rome", "rom", "milan", "mailand", "venice", "venedig", "naples", "neapel", "sicily", "sizilien", "spain",
-    "spanien", "barcelona", "madrid", "malaga", "mallorca", "majorca", "valencia", "canary", "kanaren",
-    "tenerife", "teneriffa", "portugal", "lisbon", "lissabon", "porto", "madeira", "france", "frankreich",
-    "paris", "nizza", "greece", "griechenland", "athens", "athen", "crete", "kreta", "rhodes", "rhodos",
-    "santorini", "croatia", "kroatien", "split", "dubrovnik", "netherlands", "amsterdam", "belgium", "brussels",
-    "uk", "london", "edinburgh", "dublin", "ireland", "irland", "prague", "prag", "budapest", "poland", "polen",
-    "warsaw", "warschau", "krakow", "krakau", "copenhagen", "kopenhagen", "stockholm", "oslo", "helsinki",
-    "iceland", "reykjavik", "norway", "norwegen", "sweden", "schweden", "finland", "finnland",
-    "malta", "cyprus", "zypern", "bucharest", "bukarest", "sofia", "belgrade", "belgrad", "albania", "albanien",
-    "tirana", "montenegro", "europe", "europa",
-]
+# Most specific first; Europe last, because European origin cities appear in many titles
+ORDER = ["far_east", "oceania", "south_america", "middle_east_africa_india", "north_america", "europe"]
 
 _PATTERNS = {
     name: re.compile(r"\b(" + "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True)) + r")\b", re.I)
-    for name, words in {"far_east": FAR_EAST, "europe": EUROPE}.items()
+    for name, words in REGIONS.items()
 }
 
 ERROR_FARE = re.compile(r"error fare|mistake fare|price error|fehlerfare|preisfehler|error-fare", re.I)
@@ -48,7 +86,7 @@ def destination_part(text: str) -> str:
 
 def destination_region(text: str) -> str | None:
     target = destination_part(text)
-    for name in ("far_east", "europe"):  # Far East first: "from Europe to Japan" is a Far East deal
+    for name in ORDER:
         if _PATTERNS[name].search(target):
             return name
     return None

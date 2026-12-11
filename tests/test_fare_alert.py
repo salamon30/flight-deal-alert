@@ -28,11 +28,15 @@ def test_to_eur():
 
 @pytest.mark.parametrize("text,region", [
     ("Cheap flights from Frankfurt to Seoul", "far_east"),
-    ("Flights from Poland to Puerto Vallarta, Mexico", None),  # the origin must not decide
+    ("Flights from Poland to Puerto Vallarta, Mexico", "north_america"),  # the origin must not decide
     ("Xmas in Cape Verde from Warsaw to the island of Sal", None),  # "island" is not Iceland here
+    ("Flights from Munich to Buenos Aires for €480", "south_america"),
+    ("Cheap flights from London to Melbourne & Sydney", "oceania"),
+    ("Prague to New York for €304", "north_america"),
+    ("Macau + Bangkok from London for only £500", "far_east"),
     ("Cheap flights from Berlin to Antalya for €39", "europe"),
     ("Günstige Flüge nach Taiwan", "far_east"),
-    ("Namibia from €625! Flights from Vienna", None),
+    ("Namibia from €625! Flights from Vienna", "middle_east_africa_india"),
     ("Nice deal! Flights from Munich to Tokyo", "far_east"),
 ])
 def test_destination_region(text, region):
@@ -54,11 +58,18 @@ FEED = b"""<?xml version="1.0"?><rss><channel>
 def test_feed_rules():
     deals = {d.id: d for d in feeds.parse("Fly4free", FEED, {"EUR": 1.0, "TRY": 55.5})}
     assert "d" not in deals  # hotels are skipped
-    caps = {"far_east": 450, "europe": 40}
+    caps = {"far_east": 450, "europe": 40}  # regions without a cap are not watched
     alert = {i for i, d in deals.items() if feeds.worth_alerting(d, caps)}
     # 134 EUR to Seoul: yes; 499 EUR: over the cap; error fare without a price: yes; 19 EUR in Europe: yes
     assert alert == {"a", "c", "e"}
     assert deals["c"].error_fare and deals["c"].price_eur is None
+
+
+def test_one_way_and_return_takes_the_return_price():
+    xml = (b"<rss><channel><item><title>Flights from Istanbul to South Korea from &#8364;137 one-way or "
+           b"&#8364;260 return</title><link>https://x/flight-deals/europe/k/</link><guid>k</guid></item></channel></rss>")
+    (deal,) = feeds.parse("Fly4free", xml, {"EUR": 1.0})
+    assert deal.price_eur == 260 and deal.region == "far_east"
 
 
 def test_unusually_cheap_needs_history_and_a_real_drop():

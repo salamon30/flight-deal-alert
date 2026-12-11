@@ -42,7 +42,7 @@ def main() -> None:
     rates = fetch_rates()
     sent = 0
 
-    caps = {"far_east": cfg["deals"]["far_east_max_eur"], "europe": cfg["deals"]["europe_max_eur"]}
+    caps = cfg["deals"]["max_eur"]
     deals, problems = feeds.check_feeds(rates, caps)
     for deal in deals:
         if deal.id in seen:

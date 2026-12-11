@@ -6,7 +6,15 @@ import os
 import urllib.parse
 import urllib.request
 
-REGION_NAME = {"far_east": "Uzakdoğu", "europe": "Avrupa / Türkiye"}
+REGION_NAME = {
+    "far_east": "Uzakdoğu",
+    "oceania": "Avustralya / Okyanusya",
+    "south_america": "Güney Amerika",
+    "north_america": "Kuzey Amerika / Karayipler",
+    "middle_east_africa_india": "Orta Doğu / Afrika / Hindistan",
+    "europe": "Avrupa / Türkiye",
+    "elsewhere": "Diğer",
+}
 
 
 def deal_message(deal) -> str:

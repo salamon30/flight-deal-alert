@@ -22,7 +22,7 @@ class Deal:
     source: str
     title: str
     link: str
-    region: str | None
+    region: str
     price_eur: float | None
     price_text: str | None
     error_fare: bool
@@ -59,12 +59,14 @@ def parse(source: str, xml_bytes: bytes, rates: dict) -> list[Deal]:
         prices = find_prices(title) or find_prices(description)
         price_eur = price_text = None
         if prices:
-            amount, cur = prices[0]
+            # "from €137 one-way or €260 return": the caps are for round trips, so take the return price
+            one_way_first = len(prices) > 1 and re.search(r"one[- ]way|oneway|one way", title, re.I)
+            amount, cur = prices[-1] if one_way_first else prices[0]
             price_eur, price_text = to_eur(amount, cur, rates), f"{amount:,.0f} {cur}"
         # Destination: title first; Urlaubspiraten titles are short, so fall back to the link's last
         # part ("/fluege/taiwan-air-china"), not the whole link: "/flight-deals/europe/" names the origin
         slug = link.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
-        region = destination_region(title) or destination_region(slug)
+        region = destination_region(title) or destination_region(slug) or "elsewhere"
         deals.append(Deal(
             id=(item.findtext("guid") or link).strip(), source=source, title=title, link=link, region=region,
             price_eur=price_eur, price_text=price_text,
@@ -74,11 +76,10 @@ def parse(source: str, xml_bytes: bytes, rates: dict) -> list[Deal]:
 
 
 def worth_alerting(deal: Deal, caps: dict[str, float]) -> bool:
-    if deal.region is None:
-        return False
     if deal.error_fare:
         return True
-    return deal.price_eur is not None and deal.price_eur <= caps[deal.region]
+    cap = caps.get(deal.region)
+    return cap is not None and deal.price_eur is not None and deal.price_eur <= cap
 
 
 def fetch(url: str, timeout: float = 30) -> bytes:
