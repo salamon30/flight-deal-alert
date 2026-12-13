@@ -2,7 +2,8 @@ name: check fares
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours (UTC)
+    # Hourly, because GitHub delays or skips many scheduled runs: "every 3 hours" gave 3 runs in 2 days
+    - cron: "17 * * * *"
   workflow_dispatch:          # "Run workflow" button for a manual check
 
 permissions:
@@ -23,7 +24,7 @@ jobs:
           python-version: "3.11"
       # Price history (~7,000 routes, changes every run) lives in the Actions cache, not in git.
       # Each run restores the newest copy and saves its own; if it is ever lost, routes relearn
-      # their usual prices in about 1.5 days.
+      # their usual prices after 12 checks.
       - name: Restore price history
         uses: actions/cache/restore@v4
         with:

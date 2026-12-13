@@ -27,7 +27,7 @@ from fare_alert.regions import region_of_country
 
 API = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
 CITIES = "https://api.travelpayouts.com/data/en/cities.json"
-KEEP = 60  # price observations kept per route: about a week at 8 runs a day
+KEEP = 168  # price observations kept per route: a week at 24 runs a day, longer when GitHub skips runs
 
 
 @dataclass

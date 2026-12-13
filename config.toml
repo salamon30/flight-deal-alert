@@ -18,7 +18,7 @@ elsewhere = 250
 # Own price tracking (needs TRAVELPAYOUTS_TOKEN): the cheapest round trip from each origin
 # to every destination, for each of the next months. An alert needs EITHER
 #  - a fare at least `drop_vs_usual` below that route's usual (median) price, once the route
-#    has `min_history` earlier checks (about 1.5 days at 8 runs a day), and no more than
+#    has `min_history` earlier checks (how long that takes depends on how many runs GitHub skips), and no more than
 #    `cap_factor` x the region's cap above (e.g. Far East: 1.5 x 450 = 675 EUR); OR
 #  - a fare under `error_fare_factor` x the region's cap (e.g. Far East: 0.6 x 450 = 270 EUR),
 #    alerted even before the route has a history; afterwards it must also be below its usual price.
