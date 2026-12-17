@@ -10,6 +10,7 @@
 "https://www.fly4free.com/?p=785602": 1797316575,
 "https://www.fly4free.com/?p=785789": 1797389753,
 "https://www.fly4free.com/?p=785899": 1797460656,
+"https://www.fly4free.com/?p=786068": 1797525099,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
 "https://www.urlaubspiraten.de/fluege/fluege-ryanair-mix": 1797430720,
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
@@ -23,6 +24,14 @@
 "price": 19.0,
 "t": 1796993687
 },
+"from:KUL:AT:2026-12": {
+"price": 248.0,
+"t": 1797525099
+},
+"from:LON:DE:2026-12": {
+"price": 21.0,
+"t": 1797525099
+},
 "from:RBA": {
 "price": 21.0,
 "t": 1796991943
@@ -30,6 +39,10 @@
 "from:RBA:DE:2026-12": {
 "price": 21.0,
 "t": 1796993687
+},
+"from:SOF:DE:2027-02": {
+"price": 22.0,
+"t": 1797525099
 },
 "from:URC": {
 "price": 133.0,
@@ -94,6 +107,10 @@
 "to:URC": {
 "price": 237.0,
 "t": 1796990196
+},
+"to:VCE:DE:2027-03": {
+"price": 49.0,
+"t": 1797525099
 },
 "to:VCE:HU:2026-12": {
 "price": 19.0,
