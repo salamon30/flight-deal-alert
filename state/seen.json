@@ -11,6 +11,7 @@
 "https://www.fly4free.com/?p=785789": 1797389753,
 "https://www.fly4free.com/?p=785899": 1797460656,
 "https://www.fly4free.com/?p=786068": 1797525099,
+"https://www.fly4free.com/?p=786204": 1797601813,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
 "https://www.urlaubspiraten.de/fluege/fluege-ryanair-mix": 1797430720,
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
@@ -36,6 +37,10 @@
 "price": 248.0,
 "t": 1797525099
 },
+"from:LON:AT:2027-02": {
+"price": 20.0,
+"t": 1797601813
+},
 "from:LON:DE:2026-12": {
 "price": 21.0,
 "t": 1797525099
@@ -55,6 +60,10 @@
 "from:RBA:DE:2026-12": {
 "price": 21.0,
 "t": 1796993687
+},
+"from:RBA:DE:2027-02": {
+"price": 15.0,
+"t": 1797601813
 },
 "from:SOF:DE:2027-02": {
 "price": 22.0,
@@ -80,6 +89,10 @@
 "price": 24.0,
 "t": 1797389753
 },
+"to:BUH:HU:2027-02": {
+"price": 46.0,
+"t": 1797601813
+},
 "to:DUB:AT:2027-03": {
 "price": 49.0,
 "t": 1797477288
@@ -91,6 +104,10 @@
 "to:KRK:DE:2027-01": {
 "price": 51.0,
 "t": 1797501191
+},
+"to:PRG:HU:2027-02": {
+"price": 30.0,
+"t": 1797601813
 },
 "to:RAK": {
 "price": 43.0,
@@ -111,6 +128,10 @@
 "to:SSH:DE:2027-02": {
 "price": 114.0,
 "t": 1797477288
+},
+"to:SSH:TR:2027-03": {
+"price": 65.0,
+"t": 1797601813
 },
 "to:TGD:HU:2027-01": {
 "price": 52.0,
