@@ -12,6 +12,7 @@
 "https://www.fly4free.com/?p=785899": 1797460656,
 "https://www.fly4free.com/?p=786068": 1797525099,
 "https://www.fly4free.com/?p=786204": 1797601813,
+"https://www.fly4free.com/?p=786379": 1797717947,
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
 "https://www.urlaubspiraten.de/fluege/fluege-ryanair-mix": 1797430720,
@@ -117,6 +118,10 @@
 "from:VAR:DE:2027-03": {
 "price": 28.0,
 "t": 1797666678
+},
+"from:VNO:DE:2027-05": {
+"price": 30.0,
+"t": 1797717947
 },
 "to:BLA:CZ:2027-01": {
 "price": 656.0,
