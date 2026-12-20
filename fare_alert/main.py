@@ -69,6 +69,15 @@ def urgent(a, cfg: dict) -> bool:
     return a.region not in cfg["digest_regions"] or notify.drop_percent(a) >= notify.ERROR_FARE_DROP
 
 
+def deal_summary(a, cities: dict, now: int) -> dict:
+    """The newest long-haul fare sent, for the live row on my GitHub profile (github.com/salamon30)."""
+    f = a.fare
+    return {"from": cities.get(f.origin, {}).get("name", f.origin),
+            "to": cities.get(f.destination, {}).get("name", f.destination),
+            "price_eur": round(f.price_eur), "one_way": f.one_way,
+            "found": datetime.fromtimestamp(now, BERLIN).date().isoformat()}
+
+
 def digest_due(last: int, now: int, hour: int) -> bool:
     if now - last >= DIGEST_MAX_WAIT:
         return True
@@ -90,6 +99,7 @@ def main() -> None:
     history_file = STATE / "price_history.json"
     history = prices.prune(load_json(history_file, {}))
     tracked = False
+    last_deal = None
     rates = fetch_rates()
     sent = 0
     problems: list[str] = []
@@ -130,6 +140,8 @@ def main() -> None:
             elif notify.send(notify.fare_message(group[0], cities, also=group[1:])):
                 sent += 1
                 record_alerts(fares, group, cities, now)
+                if last_deal is None and group[0].region not in cfg["prices"]["digest_regions"]:
+                    last_deal = deal_summary(group[0], cities, now)
     else:
         problems.append("TRAVELPAYOUTS_TOKEN not set: own price tracking skipped")
 
@@ -143,6 +155,8 @@ def main() -> None:
         print("note:", p)
     if not dry:
         save_json(STATE / "seen.json", {"deals": seen, "fares": fares, "digest": digest})
+        if last_deal:
+            save_json(STATE / "last_deal.json", last_deal)
         if tracked:
             save_json(history_file, history)
 

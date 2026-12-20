@@ -312,6 +312,8 @@ def test_main_queues_short_haul_then_sends_one_digest(monkeypatch, tmp_path):
     m.main()
     assert len(sent) == 1 and "SEL" in sent[0][0] and not sent[0][1]
     assert len(json.loads((tmp_path / "seen.json").read_text())["digest"]["waiting"]) == 2
+    deal = json.loads((tmp_path / "last_deal.json").read_text())
+    assert (deal["from"], deal["to"], deal["price_eur"], deal["one_way"]) == ("Munich", "SEL", 400, False)
     due[0] = True
     m.main()  # prices were tracked seconds ago, but the digest still goes out
     assert len(sent) == 2 and sent[1][1] and "BUD" in sent[1][0] and "SOF" in sent[1][0]
