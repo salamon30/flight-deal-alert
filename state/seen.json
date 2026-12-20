@@ -20,7 +20,12 @@
 },
 "digest": {
 "last": 1797764095,
-"waiting": {}
+"waiting": {
+"from:ECN": {
+"drop": 52,
+"text": "<b>\u20ac30</b> Ercan \u2192 Istanbul tek y\u00f6n (%52 ucuz), 2027-05-01 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+ECN+to+SAW+on+2027-05-01+one+way\">kontrol et</a>"
+}
+}
 },
 "fares": {
 "from:AGA": {
@@ -51,9 +56,17 @@
 "price": 224.0,
 "t": 1797645996
 },
+"from:ECN:TR:2027-05": {
+"price": 30.0,
+"t": 1797782494
+},
 "from:GDN:CZ:2027-02": {
 "price": 16.0,
 "t": 1797541886
+},
+"from:HAN:DE:2027-01": {
+"price": 238.0,
+"t": 1797782494
 },
 "from:ISU:TR:2027-01": {
 "price": 56.0,

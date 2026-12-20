@@ -1,7 +1,7 @@
 {
 "found": "2026-12-20",
-"from": "Turkey",
-"one_way": false,
-"price_eur": 461,
-"to": "Macau"
+"from": "Hanoi",
+"one_way": true,
+"price_eur": 238,
+"to": "Frankfurt"
 }
