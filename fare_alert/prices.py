@@ -170,6 +170,7 @@ def check(cfg: dict, token: str, history: dict, caps: dict, cities: dict,
                 if key not in found or fare.price_eur < found[key][0].price_eur:
                     found[key] = (fare, home)
 
+    print(f"price tracking: {len(found)} routes priced in this check")
     alerts = []
     for key, (fare, home) in found.items():
         far_end, near_end = (fare.origin, fare.destination) if home else (fare.destination, fare.origin)
