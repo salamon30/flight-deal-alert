@@ -24,6 +24,10 @@
 "from:ECN": {
 "drop": 52,
 "text": "<b>\u20ac30</b> Ercan \u2192 Istanbul tek y\u00f6n (%52 ucuz), 2027-05-01 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+ECN+to+SAW+on+2027-05-01+one+way\">kontrol et</a>"
+},
+"from:KRK": {
+"drop": 55,
+"text": "<b>\u20ac25</b> Krakow \u2192 Prague tek y\u00f6n (%55 ucuz), 2027-04-03 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+KRK+to+PRG+on+2027-04-03+one+way\">kontrol et</a>"
 }
 }
 },
@@ -71,6 +75,10 @@
 "from:ISU:TR:2027-01": {
 "price": 56.0,
 "t": 1797747348
+},
+"from:KRK:CZ:2027-04": {
+"price": 25.0,
+"t": 1797808613
 },
 "from:KUL:AT:2026-12": {
 "price": 248.0,
@@ -211,6 +219,10 @@
 "to:LAX:AT:2027-05": {
 "price": 343.0,
 "t": 1797689236
+},
+"to:LCA:AT:2027-02": {
+"price": 35.0,
+"t": 1797808613
 },
 "to:MFM:TR:2027-01": {
 "price": 461.0,
