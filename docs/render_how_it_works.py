@@ -59,7 +59,7 @@ def routes() -> str:
             color = AMBER if hot else TEXT
             body += text(x, y + 4.5, s, 13, color, 600, anchor)
             body += f'<circle cx="{dot}" cy="{y}" r="3.5" fill="{color}"/>'
-    return panel("1. Check the prices", ["About 27,000 routes per check,", "plus two flight-deal sites"], body)
+    return panel("1. Check the prices", ["About 20,000 routes per check,", "plus two flight-deal sites"], body)
 
 
 def prices() -> str:
@@ -97,7 +97,7 @@ def message() -> str:
 
 
 def svg(width: int, height: int, places: list[tuple[int, int]], panels: list[str]) -> str:
-    label = ("How the bot works, with example prices: it checks about 27,000 routes, compares each fare with the "
+    label = ("How the bot works, with example prices: it checks about 20,000 routes, compares each fare with the "
              "route's usual price, then sends long-haul deals at once and short-haul ones in a daily message.")
     body = "".join(f'<g transform="translate({x} {y})">{p}</g>' for (x, y), p in zip(places, panels, strict=True))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{label}">'
