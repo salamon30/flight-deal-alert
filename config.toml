@@ -39,3 +39,7 @@ cap_factor = 1.5
 error_fare_factor = 0.6
 # Once a route has a history, the absolute rule also needs the fare this far below its usual price
 error_fare_min_drop = 0.2
+# Regions whose fares are collected into one silent message a day (first run after `digest_hour`,
+# German time) instead of one message each. A drop of 60% or more is still sent at once.
+digest_regions = ["europe", "near_east"]
+digest_hour = 18

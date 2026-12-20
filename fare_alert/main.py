@@ -12,7 +12,9 @@ import os
 import sys
 import time
 import tomllib
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from fare_alert import feeds, notify, prices
 from fare_alert.money import FALLBACK_RATES, fetch_rates
@@ -20,6 +22,9 @@ from fare_alert.money import FALLBACK_RATES, fetch_rates
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "state"
 SEEN_DAYS = 21
+PRICE_CHECK_GAP = 45 * 60  # seconds: prices are tracked at most about once an hour, deal sites on every run
+DIGEST_MAX_WAIT = 26 * 3600  # if no run happened in the evening, the next one sends the digest
+BERLIN = ZoneInfo("Europe/Berlin")
 
 
 def load_json(path: Path, default):
@@ -52,6 +57,25 @@ def record_alerts(fares: dict, group: list, cities: dict, now: int) -> dict:
     return fares
 
 
+def prices_due(path: Path, now: float) -> bool:
+    """The workflow is scheduled several times an hour because GitHub skips most runs. If two do start
+    close together, the second must not record the same cached prices again: that would shorten the
+    period "usual price" is learned from. The Actions cache keeps the file's modification time."""
+    return not path.exists() or now - path.stat().st_mtime >= PRICE_CHECK_GAP
+
+
+def urgent(a, cfg: dict) -> bool:
+    """Short-haul fares wait for the daily digest, unless they dropped enough to look like an error fare."""
+    return a.region not in cfg["digest_regions"] or notify.drop_percent(a) >= notify.ERROR_FARE_DROP
+
+
+def digest_due(last: int, now: int, hour: int) -> bool:
+    if now - last >= DIGEST_MAX_WAIT:
+        return True
+    local, before = datetime.fromtimestamp(now, BERLIN), datetime.fromtimestamp(last, BERLIN)
+    return local.hour >= hour and local.date() != before.date()
+
+
 def main() -> None:
     dry = "--dry-run" in sys.argv
     if dry:
@@ -62,7 +86,10 @@ def main() -> None:
     fresh = now - SEEN_DAYS * 86400
     seen = {k: t for k, t in state["deals"].items() if t >= fresh}  # deal id -> time alerted
     fares = {k: v for k, v in state["fares"].items() if v["t"] >= fresh}  # see alert_key()
-    history = prices.prune(load_json(STATE / "price_history.json", {}))
+    digest = state.get("digest", {"last": 0, "waiting": {}})  # short-haul fares not yet sent
+    history_file = STATE / "price_history.json"
+    history = prices.prune(load_json(history_file, {}))
+    tracked = False
     rates = fetch_rates()
     sent = 0
     problems: list[str] = []
@@ -79,7 +106,10 @@ def main() -> None:
             seen[deal.id], sent = now, sent + 1
 
     token = os.getenv("TRAVELPAYOUTS_TOKEN")
-    if token:
+    if token and not prices_due(history_file, now):
+        print("price tracking: checked less than 45 minutes ago, skipped")
+    elif token:
+        tracked = True
         cities = prices.load_cities()
         alerts, more = prices.check(cfg["prices"], token, history, caps, cities)
         problems += more
@@ -93,19 +123,28 @@ def main() -> None:
             if alert_key(a, cities) in fares and a.fare.price_eur > 0.95 * fares[alert_key(a, cities)]["price"]:
                 continue
             groups.setdefault(("from:" if a.fare.one_way else "to:") + a.far_end, []).append(a)
-        for group in groups.values():
-            if notify.send(notify.fare_message(group[0], cities, also=group[1:])):
+        for name, group in groups.items():
+            if not any(urgent(a, cfg["prices"]) for a in group):
+                digest["waiting"][name] = notify.digest_line(group[0], cities)
+                record_alerts(fares, group, cities, now)
+            elif notify.send(notify.fare_message(group[0], cities, also=group[1:])):
                 sent += 1
                 record_alerts(fares, group, cities, now)
     else:
         problems.append("TRAVELPAYOUTS_TOKEN not set: own price tracking skipped")
 
+    if digest["waiting"] and digest_due(digest["last"], now, cfg["prices"]["digest_hour"]):
+        if notify.send(notify.digest_message(list(digest["waiting"].values())), silent=True):
+            digest, sent = {"last": now, "waiting": {}}, sent + 1
+
+    print(f"{len(digest['waiting'])} short-haul fare(s) waiting for the digest")
     print(f"{len(deals)} deal(s) matched, {sent} alert(s) sent")
     for p in problems:
         print("note:", p)
     if not dry:
-        save_json(STATE / "seen.json", {"deals": seen, "fares": fares})
-        save_json(STATE / "price_history.json", history)
+        save_json(STATE / "seen.json", {"deals": seen, "fares": fares, "digest": digest})
+        if tracked:
+            save_json(history_file, history)
 
 
 if __name__ == "__main__":

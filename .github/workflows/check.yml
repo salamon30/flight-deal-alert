@@ -2,8 +2,9 @@ name: check fares
 
 on:
   schedule:
-    # Hourly, because GitHub delays or skips many scheduled runs: "every 3 hours" gave 3 runs in 2 days
-    - cron: "17 * * * *"
+    # Three times an hour, because GitHub skips most scheduled runs: hourly gave 4-5 runs a day.
+    # Prices are still tracked at most about once an hour (prices_due in main.py).
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:          # "Run workflow" button for a manual check
 
 permissions:

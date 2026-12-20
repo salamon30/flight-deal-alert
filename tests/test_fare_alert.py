@@ -248,3 +248,80 @@ def test_one_alert_remembers_the_cheapest_price_per_key(monkeypatch, tmp_path):
     alerts = [Alert(fare("FMM", 40), None, "near_east", "RAK"), Alert(fare("NUE", 47), None, "near_east", "RAK")]
     fares = m.record_alerts({}, [a for a in alerts], cities, now=1)
     assert fares == {"to:RAK:DE:2027-01": {"t": 1, "price": 40}}
+
+
+# --- digest and schedule (2026-12-20) ---
+
+def _alert(region, price, usual, origin="MUC", dest="SEL", ret="2027-03-14"):
+    from fare_alert.prices import Alert
+    return Alert(Fare(origin, dest, "2027-03", price, "2027-03-04T10:00", ret, "OZ", 1, "https://x/?a=1&b=2",
+                      one_way=ret is None), usual, region, dest)
+
+
+def test_only_ordinary_short_haul_waits_for_the_digest():
+    from fare_alert.main import urgent
+    cfg = {"digest_regions": ["europe", "near_east"]}
+    assert urgent(_alert("far_east", 400, 700), cfg)
+    assert not urgent(_alert("europe", 28, 50), cfg)
+    assert not urgent(_alert("europe", 20, None), cfg)
+    assert urgent(_alert("europe", 20, 50), cfg)  # 60% below usual
+
+
+def test_digest_is_sent_once_each_evening_or_when_overdue():
+    from datetime import datetime
+
+    from fare_alert.main import BERLIN, digest_due
+
+    def t(day, hour):
+        return int(datetime(2026, 12, day, hour, tzinfo=BERLIN).timestamp())
+
+    assert not digest_due(t(19, 19), t(20, 12), 18)
+    assert digest_due(t(19, 19), t(20, 18), 18)
+    assert not digest_due(t(20, 18), t(20, 23), 18)
+    assert digest_due(t(19, 18), t(20, 21), 18)
+    assert digest_due(t(18, 22), t(20, 1), 18)  # no run yesterday evening
+
+
+def test_prices_are_not_tracked_twice_within_45_minutes(tmp_path):
+    import os
+
+    from fare_alert.main import prices_due
+    f = tmp_path / "h.json"
+    assert prices_due(f, 10_000)
+    f.write_text("{}")
+    os.utime(f, (10_000, 10_000))
+    assert not prices_due(f, 10_000 + 20 * 60)
+    assert prices_due(f, 10_000 + 60 * 60)
+
+
+def test_main_queues_short_haul_then_sends_one_digest(monkeypatch, tmp_path):
+    import json
+
+    from fare_alert import main as m
+    found = [_alert("far_east", 400, 700), _alert("europe", 28, 50, dest="BUD"), _alert("europe", 20, 40, dest="SOF")]
+    sent, due = [], [False]
+    monkeypatch.setattr(m, "STATE", tmp_path)
+    monkeypatch.setattr(m.sys, "argv", ["main"])
+    monkeypatch.setenv("TRAVELPAYOUTS_TOKEN", "t")
+    monkeypatch.setattr(m, "fetch_rates", lambda: {"EUR": 1.0})
+    monkeypatch.setattr(m.feeds, "check_feeds", lambda *a: ([], []))
+    monkeypatch.setattr(m.prices, "load_cities", lambda: {"MUC": {"name": "Munich", "country": "DE"}})
+    monkeypatch.setattr(m.prices, "check", lambda *a: (found, []))
+    monkeypatch.setattr(m.notify, "send", lambda text, silent=False: sent.append((text, silent)) or True)
+    monkeypatch.setattr(m, "digest_due", lambda *a: due[0])
+    m.main()
+    assert len(sent) == 1 and "SEL" in sent[0][0] and not sent[0][1]
+    assert len(json.loads((tmp_path / "seen.json").read_text())["digest"]["waiting"]) == 2
+    due[0] = True
+    m.main()  # prices were tracked seconds ago, but the digest still goes out
+    assert len(sent) == 2 and sent[1][1] and "BUD" in sent[1][0] and "SOF" in sent[1][0]
+    m.main()
+    assert len(sent) == 2
+
+
+def test_fare_message_links_to_a_live_search():
+    from fare_alert.notify import fare_message, google_flights
+    a = _alert("far_east", 400, 700)
+    assert "from+MUC+to+SEL+on+2027-03-04+through+2027-03-14" in google_flights(a.fare)
+    assert google_flights(_alert("europe", 20, 40, ret=None).fare).endswith("one+way")
+    assert "google.com/travel/flights" in fare_message(a, {})

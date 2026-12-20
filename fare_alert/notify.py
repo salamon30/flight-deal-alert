@@ -7,6 +7,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+ERROR_FARE_DROP = 60  # % below the usual price: probably a mistake
+DIGEST_LINES = 10
+
 REGION_NAME = {
     "far_east": "Uzakdoğu",
     "oceania": "Avustralya / Okyanusya",
@@ -32,6 +35,36 @@ def deal_message(deal) -> str:
             f"<i>Kaynak: {html.escape(deal.source)}</i>")
 
 
+def drop_percent(alert) -> float:
+    return 100 * (1 - alert.fare.price_eur / alert.usual) if alert.usual else 0
+
+
+def google_flights(f) -> str:
+    """A live search for the same airports and dates: the alert's own price is a cached one."""
+    q = f"Flights from {f.origin_airport or f.origin} to {f.destination_airport or f.destination}"
+    q += f" on {f.departure_at[:10]}" + (f" through {f.return_at[:10]}" if f.return_at else " one way")
+    return "https://www.google.com/travel/flights?" + urllib.parse.urlencode({"q": q})
+
+
+def digest_line(alert, cities: dict) -> dict:
+    f = alert.fare
+    names = [html.escape(cities.get(c, {}).get("name", c)) for c in (f.origin, f.destination)]
+    drop = drop_percent(alert)
+    text = (f"<b>€{f.price_eur:,.0f}</b> {names[0]} → {names[1]} {'tek yön' if f.one_way else 'gidiş-dönüş'}"
+            f"{f' (%{drop:.0f} ucuz)' if drop > 0 else ''}, {f.departure_at[:10]}"
+            f"{f' → {f.return_at[:10]}' if f.return_at else ''}"
+            f" · <a href=\"{html.escape(google_flights(f))}\">kontrol et</a>")
+    return {"drop": round(drop), "text": text}
+
+
+def digest_message(lines: list[dict]) -> str:
+    """Short-haul fares of the day in one message, biggest drops first."""
+    best = sorted(lines, key=lambda x: -x["drop"])
+    more = f"\n(+{len(best) - DIGEST_LINES} tane daha)" if len(best) > DIGEST_LINES else ""
+    return ("🗓 <b>Günün kısa mesafe fırsatları</b>\n\n"
+            + "\n".join("• " + x["text"] for x in best[:DIGEST_LINES]) + more)
+
+
 def fare_message(alert, cities: dict, also: list = ()) -> str:
     f = alert.fare
 
@@ -40,9 +73,9 @@ def fare_message(alert, cities: dict, also: list = ()) -> str:
 
     dates = f.departure_at[:10] + (f" → {f.return_at[:10]}" if f.return_at else "")
     stops = "aktarmasız" if f.transfers == 0 else f"{f.transfers} aktarma"
-    drop = 100 * (1 - f.price_eur / alert.usual) if alert.usual else 0
+    drop = drop_percent(alert)
     if drop > 0:
-        head = "⚠️ <b>FİYAT HATASI OLABİLİR</b>" if drop >= 60 else "📉 <b>Fiyat düştü</b>"
+        head = "⚠️ <b>FİYAT HATASI OLABİLİR</b>" if drop >= ERROR_FARE_DROP else "📉 <b>Fiyat düştü</b>"
         compare = f"Bu rotanın normali: €{alert.usual:,.0f} (%{drop:.0f} ucuz)\n"
     else:
         head, compare = "⚠️ <b>Çok ucuz</b>", "Bu bölge için çok düşük bir fiyat\n"
@@ -53,6 +86,7 @@ def fare_message(alert, cities: dict, also: list = ()) -> str:
             f"{compare}"
             f"📅 {dates} · {html.escape(f.airline)} · {stops}\n"
             f"{_also(also)}"
+            f"🔎 <a href=\"{html.escape(google_flights(f))}\">Google Flights'ta güncel fiyata bak</a>\n"
             f"🔗 {html.escape(f.link)}\n"
             f"<i>Önbellekteki fiyat: almadan önce sitede kontrol et.</i>")
 
@@ -70,12 +104,13 @@ def _also(others: list) -> str:
     return f"➕ Ayrıca: {shown}{more}\n"
 
 
-def send(text: str) -> bool:
+def send(text: str, silent: bool = False) -> bool:
     token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("[dry run]\n" + text + "\n")
         return True
-    body = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML"}).encode()
+    body = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML",
+                                   "disable_notification": "true" if silent else "false"}).encode()
     try:
         with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", body, timeout=30) as r:
             return bool(json.loads(r.read()).get("ok"))
