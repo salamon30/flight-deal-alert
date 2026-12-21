@@ -13,27 +13,16 @@
 "https://www.fly4free.com/?p=786068": 1797525099,
 "https://www.fly4free.com/?p=786204": 1797601813,
 "https://www.fly4free.com/?p=786379": 1797717947,
+"https://www.fly4free.com/?p=786743": 1797880492,
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
+"https://www.urlaubspiraten.de/fluege/condor-eintagsfliegen": 1797880492,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
 "https://www.urlaubspiraten.de/fluege/fluege-ryanair-mix": 1797430720,
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1797764095,
-"waiting": {
-"from:ECN": {
-"drop": 52,
-"text": "<b>\u20ac30</b> Ercan \u2192 Istanbul tek y\u00f6n (%52 ucuz), 2027-05-01 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+ECN+to+SAW+on+2027-05-01+one+way\">kontrol et</a>"
-},
-"from:KRK": {
-"drop": 55,
-"text": "<b>\u20ac25</b> Krakow \u2192 Prague tek y\u00f6n (%55 ucuz), 2027-04-03 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+KRK+to+PRG+on+2027-04-03+one+way\">kontrol et</a>"
-},
-"to:BRU": {
-"drop": 49,
-"text": "<b>\u20ac45</b> Vienna \u2192 Brussels gidi\u015f-d\u00f6n\u00fc\u015f (%49 ucuz), 2027-01-09 \u2192 2027-01-11 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VIE+to+CRL+on+2027-01-09+through+2027-01-11\">kontrol et</a>"
-}
-}
+"last": 1797880492,
+"waiting": {}
 },
 "fares": {
 "from:AGA": {
@@ -55,6 +44,10 @@
 "from:BSZ:DE:2026-12": {
 "price": 60.0,
 "t": 1797666678
+},
+"from:BSZ:DE:2027-05": {
+"price": 58.0,
+"t": 1797880492
 },
 "from:BUD:DE:2027-03": {
 "price": 27.0,
@@ -99,6 +92,10 @@
 "from:LON:DE:2027-01": {
 "price": 17.0,
 "t": 1797541886
+},
+"from:LPA:DE:2026-12": {
+"price": 28.0,
+"t": 1797880492
 },
 "from:MAN:CZ:2027-02": {
 "price": 28.0,
@@ -151,6 +148,10 @@
 "from:TCI:DE:2026-12": {
 "price": 29.0,
 "t": 1797619940
+},
+"from:TIA:AT:2027-01": {
+"price": 30.0,
+"t": 1797880492
 },
 "from:URC": {
 "price": 133.0,
