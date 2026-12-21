@@ -28,6 +28,10 @@
 "from:KRK": {
 "drop": 55,
 "text": "<b>\u20ac25</b> Krakow \u2192 Prague tek y\u00f6n (%55 ucuz), 2027-04-03 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+KRK+to+PRG+on+2027-04-03+one+way\">kontrol et</a>"
+},
+"to:BRU": {
+"drop": 49,
+"text": "<b>\u20ac45</b> Vienna \u2192 Brussels gidi\u015f-d\u00f6n\u00fc\u015f (%49 ucuz), 2027-01-09 \u2192 2027-01-11 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VIE+to+CRL+on+2027-01-09+through+2027-01-11\">kontrol et</a>"
 }
 }
 },
@@ -167,6 +171,10 @@
 "to:BLA:CZ:2027-01": {
 "price": 656.0,
 "t": 1797501191
+},
+"to:BRU:AT:2027-01": {
+"price": 45.0,
+"t": 1797844364
 },
 "to:BUD:CZ:2027-01": {
 "price": 28.0,
