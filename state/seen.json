@@ -23,25 +23,8 @@
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1797880492,
-"waiting": {
-"from:IST": {
-"drop": 43,
-"text": "<b>\u20ac30</b> Istanbul \u2192 Munich tek y\u00f6n (%43 ucuz), 2027-02-15 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+SAW+to+MUC+on+2027-02-15+one+way\">kontrol et</a>"
-},
-"from:SCO": {
-"drop": 45,
-"text": "<b>\u20ac42</b> Aktau \u2192 Istanbul tek y\u00f6n (%45 ucuz), 2026-12-29 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+SCO+to+IST+on+2026-12-29+one+way\">kontrol et</a>"
-},
-"from:VNO": {
-"drop": 42,
-"text": "<b>\u20ac30</b> Vilnius \u2192 Vienna tek y\u00f6n (%42 ucuz), 2027-03-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VNO+to+VIE+on+2027-03-14+one+way\">kontrol et</a>"
-},
-"to:PMI": {
-"drop": 60,
-"text": "<b>\u20ac50</b> Memmingen \u2192 Palma gidi\u015f-d\u00f6n\u00fc\u015f (%60 ucuz), 2027-01-11 \u2192 2027-01-18 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+FMM+to+PMI+on+2027-01-11+through+2027-01-18\">kontrol et</a>"
-}
-}
+"last": 1797973379,
+"waiting": {}
 },
 "fares": {
 "from:AGA": {
@@ -67,6 +50,10 @@
 "from:BSZ:DE:2027-05": {
 "price": 58.0,
 "t": 1797880492
+},
+"from:BUD:DE:2027-01": {
+"price": 17.0,
+"t": 1797973379
 },
 "from:BUD:DE:2027-03": {
 "price": 27.0,
@@ -188,9 +175,17 @@
 "price": 30.0,
 "t": 1797880492
 },
+"from:TIA:DE:2027-01": {
+"price": 17.0,
+"t": 1797973379
+},
 "from:URC": {
 "price": 133.0,
 "t": 1796991636
+},
+"from:VAR:DE:2027-01": {
+"price": 27.0,
+"t": 1797973379
 },
 "from:VAR:DE:2027-03": {
 "price": 28.0,
