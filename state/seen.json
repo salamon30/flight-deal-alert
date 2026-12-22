@@ -19,11 +19,24 @@
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
 "https://www.urlaubspiraten.de/fluege/fluege-ryanair-mix": 1797430720,
 "https://www.urlaubspiraten.de/fluege/flugsale-wizzair": 1797926217,
+"https://www.urlaubspiraten.de/fluege/london-nonstop": 1797954191,
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
 "last": 1797880492,
 "waiting": {
+"from:IST": {
+"drop": 43,
+"text": "<b>\u20ac30</b> Istanbul \u2192 Munich tek y\u00f6n (%43 ucuz), 2027-02-15 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+SAW+to+MUC+on+2027-02-15+one+way\">kontrol et</a>"
+},
+"from:SCO": {
+"drop": 45,
+"text": "<b>\u20ac42</b> Aktau \u2192 Istanbul tek y\u00f6n (%45 ucuz), 2026-12-29 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+SCO+to+IST+on+2026-12-29+one+way\">kontrol et</a>"
+},
+"from:VNO": {
+"drop": 42,
+"text": "<b>\u20ac30</b> Vilnius \u2192 Vienna tek y\u00f6n (%42 ucuz), 2027-03-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VNO+to+VIE+on+2027-03-14+one+way\">kontrol et</a>"
+},
 "to:PMI": {
 "drop": 60,
 "text": "<b>\u20ac50</b> Memmingen \u2192 Palma gidi\u015f-d\u00f6n\u00fc\u015f (%60 ucuz), 2027-01-11 \u2192 2027-01-18 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+FMM+to+PMI+on+2027-01-11+through+2027-01-18\">kontrol et</a>"
@@ -63,6 +76,10 @@
 "price": 224.0,
 "t": 1797645996
 },
+"from:CTA:DE:2026-12": {
+"price": 30.0,
+"t": 1797954191
+},
 "from:ECN:TR:2027-05": {
 "price": 30.0,
 "t": 1797782494
@@ -74,6 +91,10 @@
 "from:HAN:DE:2027-01": {
 "price": 238.0,
 "t": 1797782494
+},
+"from:IST:DE:2027-02": {
+"price": 30.0,
+"t": 1797954191
 },
 "from:ISU:TR:2027-01": {
 "price": 56.0,
@@ -139,6 +160,10 @@
 "price": 24.0,
 "t": 1797689236
 },
+"from:SCO:TR:2026-12": {
+"price": 42.0,
+"t": 1797954191
+},
 "from:SCV:CZ:2027-01": {
 "price": 29.0,
 "t": 1797633919
@@ -174,6 +199,10 @@
 "from:VCE:AT:2027-02": {
 "price": 13.0,
 "t": 1797728134
+},
+"from:VNO:AT:2027-03": {
+"price": 30.0,
+"t": 1797954191
 },
 "from:VNO:DE:2027-05": {
 "price": 30.0,
