@@ -23,21 +23,8 @@
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1797973379,
-"waiting": {
-"from:BLQ": {
-"drop": 46,
-"text": "<b>\u20ac26</b> Bologna \u2192 Prague tek y\u00f6n (%46 ucuz), 2027-03-29 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BLQ+to+PRG+on+2027-03-29+one+way\">kontrol et</a>"
-},
-"from:BRS": {
-"drop": 49,
-"text": "<b>\u20ac30</b> Bristol \u2192 Prague tek y\u00f6n (%49 ucuz), 2027-01-18 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BRS+to+PRG+on+2027-01-18+one+way\">kontrol et</a>"
-},
-"from:TIA": {
-"drop": 46,
-"text": "<b>\u20ac28</b> Tirana \u2192 Vienna tek y\u00f6n (%46 ucuz), 2027-01-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+TIA+to+VIE+on+2027-01-14+one+way\">kontrol et</a>"
-}
-}
+"last": 1798057839,
+"waiting": {}
 },
 "fares": {
 "from:AGA": {
@@ -147,6 +134,10 @@
 "from:NDR:DE:2027-02": {
 "price": 20.0,
 "t": 1797633919
+},
+"from:NDR:DE:2027-03": {
+"price": 53.0,
+"t": 1798057839
 },
 "from:PRN:DE:2027-01": {
 "price": 30.0,
@@ -319,6 +310,10 @@
 "to:RAK:DE:2027-01": {
 "price": 43.0,
 "t": 1796993687
+},
+"to:RAK:DE:2027-03": {
+"price": 100.0,
+"t": 1798057839
 },
 "to:SCO": {
 "price": 143.0,
