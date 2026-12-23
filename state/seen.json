@@ -24,7 +24,20 @@
 },
 "digest": {
 "last": 1797973379,
-"waiting": {}
+"waiting": {
+"from:BLQ": {
+"drop": 46,
+"text": "<b>\u20ac26</b> Bologna \u2192 Prague tek y\u00f6n (%46 ucuz), 2027-03-29 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BLQ+to+PRG+on+2027-03-29+one+way\">kontrol et</a>"
+},
+"from:BRS": {
+"drop": 49,
+"text": "<b>\u20ac30</b> Bristol \u2192 Prague tek y\u00f6n (%49 ucuz), 2027-01-18 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BRS+to+PRG+on+2027-01-18+one+way\">kontrol et</a>"
+},
+"from:TIA": {
+"drop": 46,
+"text": "<b>\u20ac28</b> Tirana \u2192 Vienna tek y\u00f6n (%46 ucuz), 2027-01-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+TIA+to+VIE+on+2027-01-14+one+way\">kontrol et</a>"
+}
+}
 },
 "fares": {
 "from:AGA": {
@@ -39,9 +52,17 @@
 "price": 22.0,
 "t": 1797764095
 },
+"from:BLQ:CZ:2027-03": {
+"price": 26.0,
+"t": 1798037984
+},
 "from:BRI:DE:2026-12": {
 "price": 24.0,
 "t": 1797553912
+},
+"from:BRS:CZ:2027-01": {
+"price": 30.0,
+"t": 1798037984
 },
 "from:BSZ:DE:2026-12": {
 "price": 60.0,
@@ -86,6 +107,10 @@
 "from:ISU:TR:2027-01": {
 "price": 56.0,
 "t": 1797747348
+},
+"from:KRK:AT:2027-05": {
+"price": 19.0,
+"t": 1798037984
 },
 "from:KRK:CZ:2027-04": {
 "price": 25.0,
@@ -172,8 +197,8 @@
 "t": 1797619940
 },
 "from:TIA:AT:2027-01": {
-"price": 30.0,
-"t": 1797880492
+"price": 28.0,
+"t": 1798037984
 },
 "from:TIA:DE:2027-01": {
 "price": 17.0,
