@@ -1,7 +1,7 @@
 {
-"found": "2026-12-20",
-"from": "Hanoi",
-"one_way": true,
-"price_eur": 238,
-"to": "Frankfurt"
+"found": "2026-12-24",
+"from": "Prague",
+"one_way": false,
+"price_eur": 420,
+"to": "San Jose Del Cabo"
 }

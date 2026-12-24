@@ -17,8 +17,11 @@
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
 "https://www.urlaubspiraten.de/fluege/condor-eintagsfliegen": 1797880492,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
+"https://www.urlaubspiraten.de/fluege/estonia-airbaltic": 1798124187,
 "https://www.urlaubspiraten.de/fluege/fluege-ryanair-mix": 1797430720,
 "https://www.urlaubspiraten.de/fluege/flugsale-wizzair": 1797926217,
+"https://www.urlaubspiraten.de/fluege/guenstige-fluege-nach-budapest": 1798124187,
+"https://www.urlaubspiraten.de/fluege/guenstige-fluege-nach-edinburgh": 1798124187,
 "https://www.urlaubspiraten.de/fluege/london-nonstop": 1797954191,
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
@@ -28,6 +31,10 @@
 "to:GHV": {
 "drop": 40,
 "text": "<b>\u20ac37</b> Memmingen \u2192 Brasov gidi\u015f-d\u00f6n\u00fc\u015f (%40 ucuz), 2027-03-16 \u2192 2027-03-20 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+FMM+to+GHV+on+2027-03-16+through+2027-03-20\">kontrol et</a>"
+},
+"to:RMO": {
+"drop": 58,
+"text": "<b>\u20ac34</b> Nuremberg \u2192 Chisinau gidi\u015f-d\u00f6n\u00fc\u015f (%58 ucuz), 2027-01-26 \u2192 2027-02-09 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+NUE+to+RMO+on+2027-01-26+through+2027-02-09\">kontrol et</a>"
 }
 }
 },
@@ -336,6 +343,10 @@
 "price": 100.0,
 "t": 1798057839
 },
+"to:RMO:DE:2027-01": {
+"price": 34.0,
+"t": 1798124187
+},
 "to:SCO": {
 "price": 143.0,
 "t": 1796990196
@@ -347,6 +358,10 @@
 "to:SEL:AT:2027-03": {
 "price": 597.0,
 "t": 1797689236
+},
+"to:SJD:CZ:2027-01": {
+"price": 420.0,
+"t": 1798124187
 },
 "to:SOF:HU:2027-03": {
 "price": 36.0,
