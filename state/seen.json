@@ -24,7 +24,12 @@
 },
 "digest": {
 "last": 1798057839,
-"waiting": {}
+"waiting": {
+"to:GHV": {
+"drop": 40,
+"text": "<b>\u20ac37</b> Memmingen \u2192 Brasov gidi\u015f-d\u00f6n\u00fc\u015f (%40 ucuz), 2027-03-16 \u2192 2027-03-20 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+FMM+to+GHV+on+2027-03-16+through+2027-03-20\">kontrol et</a>"
+}
+}
 },
 "fares": {
 "from:AGA": {
@@ -255,6 +260,10 @@
 "price": 55.0,
 "t": 1797689236
 },
+"to:CTA:DE:2027-03": {
+"price": 39.0,
+"t": 1798073343
+},
 "to:DUB:AT:2027-03": {
 "price": 49.0,
 "t": 1797477288
@@ -266,6 +275,10 @@
 "to:EAP:CZ:2027-02": {
 "price": 57.0,
 "t": 1797575561
+},
+"to:GHV:DE:2027-03": {
+"price": 37.0,
+"t": 1798073343
 },
 "to:HRG:TR:2027-03": {
 "price": 62.0,
@@ -282,6 +295,10 @@
 "to:LCA:AT:2027-02": {
 "price": 35.0,
 "t": 1797808613
+},
+"to:MAN:AT:2027-02": {
+"price": 40.0,
+"t": 1798073343
 },
 "to:MFM:TR:2027-01": {
 "price": 461.0,
