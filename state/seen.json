@@ -23,11 +23,29 @@
 "https://www.urlaubspiraten.de/fluege/guenstige-fluege-nach-budapest": 1798124187,
 "https://www.urlaubspiraten.de/fluege/guenstige-fluege-nach-edinburgh": 1798124187,
 "https://www.urlaubspiraten.de/fluege/london-nonstop": 1797954191,
+"https://www.urlaubspiraten.de/fluege/porto-fluege-ryanair": 1798209467,
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
 "last": 1798144250,
-"waiting": {}
+"waiting": {
+"to:BUD": {
+"drop": 59,
+"text": "<b>\u20ac56</b> Ankara \u2192 Budapest gidi\u015f-d\u00f6n\u00fc\u015f (%59 ucuz), 2027-02-16 \u2192 2027-02-20 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+ESB+to+BUD+on+2027-02-16+through+2027-02-20\">kontrol et</a>"
+},
+"to:BUH": {
+"drop": 46,
+"text": "<b>\u20ac50</b> Prague \u2192 Bucharest gidi\u015f-d\u00f6n\u00fc\u015f (%46 ucuz), 2027-02-05 \u2192 2027-02-07 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+PRG+to+OTP+on+2027-02-05+through+2027-02-07\">kontrol et</a>"
+},
+"to:RBA": {
+"drop": 28,
+"text": "<b>\u20ac43</b> Frankfurt \u2192 Rabat gidi\u015f-d\u00f6n\u00fc\u015f (%28 ucuz), 2027-02-11 \u2192 2027-02-18 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+HHN+to+RBA+on+2027-02-11+through+2027-02-18\">kontrol et</a>"
+},
+"to:VNO": {
+"drop": 54,
+"text": "<b>\u20ac49</b> Prague \u2192 Vilnius gidi\u015f-d\u00f6n\u00fc\u015f (%54 ucuz), 2027-02-18 \u2192 2027-02-21 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+PRG+to+VNO+on+2027-02-18+through+2027-02-21\">kontrol et</a>"
+}
+}
 },
 "fares": {
 "from:AGA": {
@@ -178,6 +196,10 @@
 "price": 29.0,
 "t": 1797633919
 },
+"from:SCV:DE:2027-01": {
+"price": 29.0,
+"t": 1798209467
+},
 "from:SFO:TR:2026-12": {
 "price": 202.0,
 "t": 1797633919
@@ -245,6 +267,14 @@
 "to:BUD:DE:2027-01": {
 "price": 38.0,
 "t": 1797477288
+},
+"to:BUD:TR:2027-02": {
+"price": 56.0,
+"t": 1798209467
+},
+"to:BUH:CZ:2027-02": {
+"price": 50.0,
+"t": 1798209467
 },
 "to:BUH:HU:2027-01": {
 "price": 24.0,
@@ -334,6 +364,10 @@
 "price": 100.0,
 "t": 1798057839
 },
+"to:RBA:DE:2027-02": {
+"price": 43.0,
+"t": 1798209467
+},
 "to:RMO:DE:2027-01": {
 "price": 34.0,
 "t": 1798124187
@@ -389,6 +423,14 @@
 "to:VCE:HU:2026-12": {
 "price": 19.0,
 "t": 1797237377
+},
+"to:VNO:CZ:2027-02": {
+"price": 49.0,
+"t": 1798209467
+},
+"to:YTO:AT:2027-01": {
+"price": 390.0,
+"t": 1798209467
 }
 }
 }
