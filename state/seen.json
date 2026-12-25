@@ -27,25 +27,8 @@
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1798144250,
-"waiting": {
-"to:BUD": {
-"drop": 59,
-"text": "<b>\u20ac56</b> Ankara \u2192 Budapest gidi\u015f-d\u00f6n\u00fc\u015f (%59 ucuz), 2027-02-16 \u2192 2027-02-20 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+ESB+to+BUD+on+2027-02-16+through+2027-02-20\">kontrol et</a>"
-},
-"to:BUH": {
-"drop": 46,
-"text": "<b>\u20ac50</b> Prague \u2192 Bucharest gidi\u015f-d\u00f6n\u00fc\u015f (%46 ucuz), 2027-02-05 \u2192 2027-02-07 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+PRG+to+OTP+on+2027-02-05+through+2027-02-07\">kontrol et</a>"
-},
-"to:RBA": {
-"drop": 28,
-"text": "<b>\u20ac43</b> Frankfurt \u2192 Rabat gidi\u015f-d\u00f6n\u00fc\u015f (%28 ucuz), 2027-02-11 \u2192 2027-02-18 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+HHN+to+RBA+on+2027-02-11+through+2027-02-18\">kontrol et</a>"
-},
-"to:VNO": {
-"drop": 54,
-"text": "<b>\u20ac49</b> Prague \u2192 Vilnius gidi\u015f-d\u00f6n\u00fc\u015f (%54 ucuz), 2027-02-18 \u2192 2027-02-21 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+PRG+to+VNO+on+2027-02-18+through+2027-02-21\">kontrol et</a>"
-}
-}
+"last": 1798229242,
+"waiting": {}
 },
 "fares": {
 "from:AGA": {
@@ -59,6 +42,10 @@
 "from:ALC:AT:2026-12": {
 "price": 22.0,
 "t": 1797764095
+},
+"from:ALC:DE:2027-01": {
+"price": 17.0,
+"t": 1798229242
 },
 "from:BLQ:CZ:2027-03": {
 "price": 26.0,
@@ -212,6 +199,10 @@
 "price": 22.0,
 "t": 1797525099
 },
+"from:SOF:DE:2027-03": {
+"price": 15.0,
+"t": 1798229242
+},
 "from:TCI:DE:2026-12": {
 "price": 29.0,
 "t": 1797619940
@@ -247,6 +238,10 @@
 "from:VNO:DE:2027-05": {
 "price": 30.0,
 "t": 1797717947
+},
+"to:BEG:DE:2027-01": {
+"price": 59.0,
+"t": 1798229242
 },
 "to:BLA:CZ:2027-01": {
 "price": 656.0,
