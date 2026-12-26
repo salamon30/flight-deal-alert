@@ -15,6 +15,7 @@
 "https://www.fly4free.com/?p=786379": 1797717947,
 "https://www.fly4free.com/?p=786743": 1797880492,
 "https://www.fly4free.com/?p=787462": 1798291695,
+"https://www.fly4free.com/?p=787608": 1798322837,
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
 "https://www.urlaubspiraten.de/fluege/condor-eintagsfliegen": 1797880492,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
@@ -347,6 +348,10 @@
 "to:MFM:TR:2027-01": {
 "price": 461.0,
 "t": 1797747348
+},
+"to:OPO:DE:2027-02": {
+"price": 39.0,
+"t": 1798322837
 },
 "to:PMI:DE:2027-01": {
 "price": 50.0,
