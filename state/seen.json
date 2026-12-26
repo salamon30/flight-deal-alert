@@ -28,7 +28,12 @@
 },
 "digest": {
 "last": 1798229242,
-"waiting": {}
+"waiting": {
+"from:VNO": {
+"drop": 20,
+"text": "<b>\u20ac12</b> Vilnius \u2192 Prague tek y\u00f6n (%20 ucuz), 2027-02-09 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VNO+to+PRG+on+2027-02-09+one+way\">kontrol et</a>"
+}
+}
 },
 "fares": {
 "from:AGA": {
@@ -234,6 +239,10 @@
 "from:VNO:AT:2027-03": {
 "price": 30.0,
 "t": 1797954191
+},
+"from:VNO:CZ:2027-02": {
+"price": 12.0,
+"t": 1798244194
 },
 "from:VNO:DE:2027-05": {
 "price": 30.0,
