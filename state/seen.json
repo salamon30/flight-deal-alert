@@ -14,6 +14,7 @@
 "https://www.fly4free.com/?p=786204": 1797601813,
 "https://www.fly4free.com/?p=786379": 1797717947,
 "https://www.fly4free.com/?p=786743": 1797880492,
+"https://www.fly4free.com/?p=787462": 1798291695,
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
 "https://www.urlaubspiraten.de/fluege/condor-eintagsfliegen": 1797880492,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
@@ -29,9 +30,17 @@
 "digest": {
 "last": 1798229242,
 "waiting": {
+"from:RMO": {
+"drop": 48,
+"text": "<b>\u20ac24</b> Chisinau \u2192 Memmingen tek y\u00f6n (%48 ucuz), 2027-01-29 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+RMO+to+FMM+on+2027-01-29+one+way\">kontrol et</a>"
+},
 "from:VNO": {
 "drop": 20,
 "text": "<b>\u20ac12</b> Vilnius \u2192 Prague tek y\u00f6n (%20 ucuz), 2027-02-09 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VNO+to+PRG+on+2027-02-09+one+way\">kontrol et</a>"
+},
+"to:CAI": {
+"drop": 52,
+"text": "<b>\u20ac109</b> Budapest \u2192 Cairo gidi\u015f-d\u00f6n\u00fc\u015f (%52 ucuz), 2027-02-21 \u2192 2027-03-02 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BUD+to+SPX+on+2027-02-21+through+2027-03-02\">kontrol et</a>"
 }
 }
 },
@@ -176,6 +185,10 @@
 "price": 15.0,
 "t": 1797601813
 },
+"from:RMO:DE:2027-01": {
+"price": 24.0,
+"t": 1798291695
+},
 "from:RMO:DE:2027-04": {
 "price": 24.0,
 "t": 1797689236
@@ -287,6 +300,10 @@
 "to:BUH:HU:2027-02": {
 "price": 46.0,
 "t": 1797601813
+},
+"to:CAI:HU:2027-02": {
+"price": 109.0,
+"t": 1798291695
 },
 "to:CAI:TR:2027-02": {
 "price": 113.0,
