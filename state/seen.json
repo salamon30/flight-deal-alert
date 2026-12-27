@@ -18,6 +18,8 @@
 "https://www.fly4free.com/?p=787608": 1798322837,
 "https://www.fly4free.com/?p=787619": 1798382958,
 "https://www.fly4free.com/?p=787680": 1798382958,
+"https://www.fly4free.com/?p=787740": 1798399943,
+"https://www.fly4free.com/?p=787747": 1798399943,
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
 "https://www.urlaubspiraten.de/fluege/condor-eintagsfliegen": 1797880492,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
@@ -31,17 +33,8 @@
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1798309398,
-"waiting": {
-"from:KSC": {
-"drop": 41,
-"text": "<b>\u20ac17</b> Kosice \u2192 Prague tek y\u00f6n (%41 ucuz), 2027-01-11 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+KSC+to+PRG+on+2027-01-11+one+way\">kontrol et</a>"
-},
-"from:VNO": {
-"drop": 27,
-"text": "<b>\u20ac11</b> Vilnius \u2192 Prague tek y\u00f6n (%27 ucuz), 2027-02-21 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VNO+to+PRG+on+2027-02-21+one+way\">kontrol et</a>"
-}
-}
+"last": 1798399943,
+"waiting": {}
 },
 "fares": {
 "from:AGA": {
@@ -59,6 +52,10 @@
 "from:ALC:DE:2027-01": {
 "price": 17.0,
 "t": 1798229242
+},
+"from:AYT:DE:2027-03": {
+"price": 21.0,
+"t": 1798399943
 },
 "from:BLQ:CZ:2027-03": {
 "price": 26.0,
@@ -256,6 +253,10 @@
 "price": 13.0,
 "t": 1797728134
 },
+"from:VIE:TR:2027-01": {
+"price": 10.0,
+"t": 1798399943
+},
 "from:VNO:AT:2027-03": {
 "price": 30.0,
 "t": 1797954191
@@ -439,6 +440,10 @@
 "to:SSH:TR:2027-03": {
 "price": 65.0,
 "t": 1797601813
+},
+"to:TGD:DE:2027-01": {
+"price": 55.0,
+"t": 1798399943
 },
 "to:TGD:HU:2027-01": {
 "price": 52.0,
