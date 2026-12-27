@@ -34,7 +34,16 @@
 },
 "digest": {
 "last": 1798399943,
-"waiting": {}
+"waiting": {
+"from:AGP": {
+"drop": 53,
+"text": "<b>\u20ac27</b> Malaga \u2192 Memmingen tek y\u00f6n (%53 ucuz), 2027-01-16 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+AGP+to+FMM+on+2027-01-16+one+way\">kontrol et</a>"
+},
+"to:EVN": {
+"drop": 59,
+"text": "<b>\u20ac38</b> Budapest \u2192 Yerevan gidi\u015f-d\u00f6n\u00fc\u015f (%59 ucuz), 2027-03-07 \u2192 2027-03-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BUD+to+EVN+on+2027-03-07+through+2027-03-14\">kontrol et</a>"
+}
+}
 },
 "fares": {
 "from:AGA": {
@@ -44,6 +53,10 @@
 "from:AGA:DE:2026-12": {
 "price": 19.0,
 "t": 1796993687
+},
+"from:AGP:DE:2027-01": {
+"price": 27.0,
+"t": 1798413316
 },
 "from:ALC:AT:2026-12": {
 "price": 22.0,
@@ -197,6 +210,10 @@
 "price": 24.0,
 "t": 1797689236
 },
+"from:RMO:DE:2027-05": {
+"price": 16.0,
+"t": 1798413316
+},
 "from:SCO:TR:2026-12": {
 "price": 42.0,
 "t": 1797954191
@@ -338,8 +355,8 @@
 "t": 1797575561
 },
 "to:EVN:HU:2027-03": {
-"price": 45.0,
-"t": 1798309398
+"price": 38.0,
+"t": 1798413316
 },
 "to:GHV:DE:2027-03": {
 "price": 37.0,
