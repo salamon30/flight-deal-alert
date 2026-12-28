@@ -20,6 +20,7 @@
 "https://www.fly4free.com/?p=787680": 1798382958,
 "https://www.fly4free.com/?p=787740": 1798399943,
 "https://www.fly4free.com/?p=787747": 1798399943,
+"https://www.fly4free.com/?p=787765": 1798493245,
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
 "https://www.urlaubspiraten.de/fluege/condor-eintagsfliegen": 1797880492,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
@@ -33,29 +34,8 @@
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1798399943,
-"waiting": {
-"from:AGP": {
-"drop": 53,
-"text": "<b>\u20ac27</b> Malaga \u2192 Memmingen tek y\u00f6n (%53 ucuz), 2027-01-16 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+AGP+to+FMM+on+2027-01-16+one+way\">kontrol et</a>"
-},
-"from:CAI": {
-"drop": 46,
-"text": "<b>\u20ac48</b> Cairo \u2192 Istanbul tek y\u00f6n (%46 ucuz), 2027-04-28 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+CAI+to+IST+on+2027-04-28+one+way\">kontrol et</a>"
-},
-"from:RMO": {
-"drop": 47,
-"text": "<b>\u20ac17</b> Chisinau \u2192 Istanbul tek y\u00f6n (%47 ucuz), 2027-05-12 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+RMO+to+IST+on+2027-05-12+one+way\">kontrol et</a>"
-},
-"to:EVN": {
-"drop": 59,
-"text": "<b>\u20ac38</b> Budapest \u2192 Yerevan gidi\u015f-d\u00f6n\u00fc\u015f (%59 ucuz), 2027-03-07 \u2192 2027-03-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BUD+to+EVN+on+2027-03-07+through+2027-03-14\">kontrol et</a>"
-},
-"to:RMO": {
-"drop": 46,
-"text": "<b>\u20ac49</b> Istanbul \u2192 Chisinau gidi\u015f-d\u00f6n\u00fc\u015f (%46 ucuz), 2027-05-30 \u2192 2027-06-05 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+IST+to+RMO+on+2027-05-30+through+2027-06-05\">kontrol et</a>"
-}
-}
+"last": 1798493245,
+"waiting": {}
 },
 "fares": {
 "from:AGA": {
@@ -65,6 +45,10 @@
 "from:AGA:DE:2026-12": {
 "price": 19.0,
 "t": 1796993687
+},
+"from:AGA:DE:2027-01": {
+"price": 55.0,
+"t": 1798493245
 },
 "from:AGP:DE:2027-01": {
 "price": 27.0,
@@ -81,6 +65,10 @@
 "from:AYT:DE:2027-03": {
 "price": 21.0,
 "t": 1798399943
+},
+"from:BLQ:AT:2027-02": {
+"price": 20.0,
+"t": 1798493245
 },
 "from:BLQ:CZ:2027-03": {
 "price": 26.0,
@@ -146,6 +134,10 @@
 "price": 238.0,
 "t": 1797782494
 },
+"from:IST:CZ:2027-05": {
+"price": 29.0,
+"t": 1798493245
+},
 "from:IST:DE:2027-02": {
 "price": 30.0,
 "t": 1797954191
@@ -206,6 +198,10 @@
 "price": 25.0,
 "t": 1798096459
 },
+"from:PMI:DE:2027-01": {
+"price": 17.0,
+"t": 1798493245
+},
 "from:PRN:DE:2027-01": {
 "price": 30.0,
 "t": 1797575561
@@ -237,6 +233,10 @@
 "from:RMO:DE:2027-05": {
 "price": 16.0,
 "t": 1798413316
+},
+"from:RMO:TR:2027-03": {
+"price": 25.0,
+"t": 1798493245
 },
 "from:RMO:TR:2027-05": {
 "price": 17.0,
@@ -365,6 +365,10 @@
 "to:CPH:HU:2027-03": {
 "price": 55.0,
 "t": 1797689236
+},
+"to:CPH:HU:2027-04": {
+"price": 60.0,
+"t": 1798493245
 },
 "to:CTA:DE:2027-03": {
 "price": 39.0,
