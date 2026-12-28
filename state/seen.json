@@ -39,9 +39,21 @@
 "drop": 53,
 "text": "<b>\u20ac27</b> Malaga \u2192 Memmingen tek y\u00f6n (%53 ucuz), 2027-01-16 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+AGP+to+FMM+on+2027-01-16+one+way\">kontrol et</a>"
 },
+"from:CAI": {
+"drop": 46,
+"text": "<b>\u20ac48</b> Cairo \u2192 Istanbul tek y\u00f6n (%46 ucuz), 2027-04-28 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+CAI+to+IST+on+2027-04-28+one+way\">kontrol et</a>"
+},
+"from:RMO": {
+"drop": 47,
+"text": "<b>\u20ac17</b> Chisinau \u2192 Istanbul tek y\u00f6n (%47 ucuz), 2027-05-12 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+RMO+to+IST+on+2027-05-12+one+way\">kontrol et</a>"
+},
 "to:EVN": {
 "drop": 59,
 "text": "<b>\u20ac38</b> Budapest \u2192 Yerevan gidi\u015f-d\u00f6n\u00fc\u015f (%59 ucuz), 2027-03-07 \u2192 2027-03-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BUD+to+EVN+on+2027-03-07+through+2027-03-14\">kontrol et</a>"
+},
+"to:RMO": {
+"drop": 46,
+"text": "<b>\u20ac49</b> Istanbul \u2192 Chisinau gidi\u015f-d\u00f6n\u00fc\u015f (%46 ucuz), 2027-05-30 \u2192 2027-06-05 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+IST+to+RMO+on+2027-05-30+through+2027-06-05\">kontrol et</a>"
 }
 }
 },
@@ -101,6 +113,10 @@
 "from:BUD:DE:2027-03": {
 "price": 27.0,
 "t": 1797704580
+},
+"from:CAI:TR:2027-04": {
+"price": 48.0,
+"t": 1798455898
 },
 "from:CHI:TR:2026-12": {
 "price": 224.0,
@@ -221,6 +237,10 @@
 "from:RMO:DE:2027-05": {
 "price": 16.0,
 "t": 1798413316
+},
+"from:RMO:TR:2027-05": {
+"price": 17.0,
+"t": 1798455898
 },
 "from:SCO:TR:2026-12": {
 "price": 42.0,
@@ -378,6 +398,10 @@
 "price": 51.0,
 "t": 1797501191
 },
+"to:LAS:TR:2027-02": {
+"price": 421.0,
+"t": 1798455898
+},
 "to:LAX:AT:2027-05": {
 "price": 343.0,
 "t": 1797689236
@@ -433,6 +457,10 @@
 "to:RMO:DE:2027-01": {
 "price": 34.0,
 "t": 1798124187
+},
+"to:RMO:TR:2027-05": {
+"price": 49.0,
+"t": 1798455898
 },
 "to:SCO": {
 "price": 143.0,
