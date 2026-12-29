@@ -35,7 +35,20 @@
 },
 "digest": {
 "last": 1798493245,
-"waiting": {}
+"waiting": {
+"from:ALA": {
+"drop": 56,
+"text": "<b>\u20ac45</b> Almaty \u2192 Istanbul tek y\u00f6n (%56 ucuz), 2027-01-30 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+ALA+to+IST+on+2027-01-30+one+way\">kontrol et</a>"
+},
+"to:ALA": {
+"drop": 57,
+"text": "<b>\u20ac90</b> Istanbul \u2192 Almaty gidi\u015f-d\u00f6n\u00fc\u015f (%57 ucuz), 2027-01-24 \u2192 2027-02-04 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+IST+to+ALA+on+2027-01-24+through+2027-02-04\">kontrol et</a>"
+},
+"to:BRI": {
+"drop": 60,
+"text": "<b>\u20ac53</b> Prague \u2192 Bari gidi\u015f-d\u00f6n\u00fc\u015f (%60 ucuz), 2027-01-16 \u2192 2027-01-18 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+PRG+to+BRI+on+2027-01-16+through+2027-01-18\">kontrol et</a>"
+}
+}
 },
 "fares": {
 "from:AGA": {
@@ -53,6 +66,10 @@
 "from:AGP:DE:2027-01": {
 "price": 27.0,
 "t": 1798413316
+},
+"from:ALA:TR:2027-01": {
+"price": 45.0,
+"t": 1798516806
 },
 "from:ALC:AT:2026-12": {
 "price": 22.0,
@@ -79,8 +96,8 @@
 "t": 1797553912
 },
 "from:BRS:CZ:2027-01": {
-"price": 30.0,
-"t": 1798037984
+"price": 22.0,
+"t": 1798516806
 },
 "from:BRU:CZ:2027-03": {
 "price": 17.0,
@@ -314,6 +331,10 @@
 "price": 30.0,
 "t": 1797717947
 },
+"to:ALA:TR:2027-01": {
+"price": 90.0,
+"t": 1798516806
+},
 "to:BEG:DE:2027-01": {
 "price": 59.0,
 "t": 1798229242
@@ -321,6 +342,10 @@
 "to:BLA:CZ:2027-01": {
 "price": 656.0,
 "t": 1797501191
+},
+"to:BRI:CZ:2027-01": {
+"price": 53.0,
+"t": 1798516806
 },
 "to:BRU:AT:2027-01": {
 "price": 45.0,
