@@ -21,6 +21,7 @@
 "https://www.fly4free.com/?p=787740": 1798399943,
 "https://www.fly4free.com/?p=787747": 1798399943,
 "https://www.fly4free.com/?p=787765": 1798493245,
+"https://www.fly4free.com/?p=788006": 1798546367,
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
 "https://www.urlaubspiraten.de/fluege/condor-eintagsfliegen": 1797880492,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
@@ -37,8 +38,16 @@
 "last": 1798493245,
 "waiting": {
 "from:ALA": {
-"drop": 56,
-"text": "<b>\u20ac45</b> Almaty \u2192 Istanbul tek y\u00f6n (%56 ucuz), 2027-01-30 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+ALA+to+IST+on+2027-01-30+one+way\">kontrol et</a>"
+"drop": 48,
+"text": "<b>\u20ac53</b> Almaty \u2192 Istanbul tek y\u00f6n (%48 ucuz), 2027-02-01 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+ALA+to+IST+on+2027-02-01+one+way\">kontrol et</a>"
+},
+"from:SOF": {
+"drop": 57,
+"text": "<b>\u20ac26</b> Sofia \u2192 Istanbul tek y\u00f6n (%57 ucuz), 2027-04-13 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+SOF+to+IST+on+2027-04-13+one+way\">kontrol et</a>"
+},
+"from:VNO": {
+"drop": 44,
+"text": "<b>\u20ac28</b> Vilnius \u2192 Vienna tek y\u00f6n (%44 ucuz), 2027-03-01 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VNO+to+VIE+on+2027-03-01+one+way\">kontrol et</a>"
 },
 "to:ALA": {
 "drop": 57,
@@ -70,6 +79,10 @@
 "from:ALA:TR:2027-01": {
 "price": 45.0,
 "t": 1798516806
+},
+"from:ALA:TR:2027-02": {
+"price": 53.0,
+"t": 1798546367
 },
 "from:ALC:AT:2026-12": {
 "price": 22.0,
@@ -134,6 +147,10 @@
 "from:CTA:DE:2026-12": {
 "price": 30.0,
 "t": 1797954191
+},
+"from:DEB:TR:2027-02": {
+"price": 26.0,
+"t": 1798546367
 },
 "from:EAP:CZ:2027-03": {
 "price": 24.0,
@@ -243,6 +260,10 @@
 "price": 24.0,
 "t": 1798291695
 },
+"from:RMO:DE:2027-02": {
+"price": 24.0,
+"t": 1798546367
+},
 "from:RMO:DE:2027-04": {
 "price": 24.0,
 "t": 1797689236
@@ -252,12 +273,12 @@
 "t": 1798413316
 },
 "from:RMO:TR:2027-03": {
-"price": 25.0,
-"t": 1798493245
+"price": 15.0,
+"t": 1798546367
 },
 "from:RMO:TR:2027-05": {
-"price": 17.0,
-"t": 1798455898
+"price": 15.0,
+"t": 1798546367
 },
 "from:SCO:TR:2026-12": {
 "price": 42.0,
@@ -286,6 +307,10 @@
 "from:SOF:DE:2027-03": {
 "price": 15.0,
 "t": 1798229242
+},
+"from:SOF:TR:2027-04": {
+"price": 26.0,
+"t": 1798546367
 },
 "from:TCI:DE:2026-12": {
 "price": 29.0,
@@ -320,8 +345,8 @@
 "t": 1798399943
 },
 "from:VNO:AT:2027-03": {
-"price": 30.0,
-"t": 1797954191
+"price": 28.0,
+"t": 1798546367
 },
 "from:VNO:CZ:2027-02": {
 "price": 11.0,
