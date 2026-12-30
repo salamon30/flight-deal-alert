@@ -25,6 +25,7 @@
 "https://www.fly4free.com/?p=788079": 1798575093,
 "https://www.fly4free.com/?p=788135": 1798575093,
 "https://www.fly4free.com/?p=788220": 1798646263,
+"https://www.fly4free.com/?p=788272": 1798667808,
 "https://www.urlaubspiraten.de/fluege/bischkek-ajet": 1797619940,
 "https://www.urlaubspiraten.de/fluege/condor-eintagsfliegen": 1797880492,
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
@@ -39,45 +40,8 @@
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1798575093,
-"waiting": {
-"from:BUH": {
-"drop": 41,
-"text": "<b>\u20ac17</b> Bucharest \u2192 Prague tek y\u00f6n (%41 ucuz), 2027-01-17 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+OTP+to+PRG+on+2027-01-17+one+way\">kontrol et</a>"
-},
-"from:PRN": {
-"drop": 40,
-"text": "<b>\u20ac27</b> Pristina \u2192 Frankfurt tek y\u00f6n (%40 ucuz), 2027-01-31 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+PRN+to+HHN+on+2027-01-31+one+way\">kontrol et</a>"
-},
-"from:RIX": {
-"drop": 50,
-"text": "<b>\u20ac29</b> Riga \u2192 Prague tek y\u00f6n (%50 ucuz), 2027-03-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+RIX+to+PRG+on+2027-03-14+one+way\">kontrol et</a>"
-},
-"from:RMO": {
-"drop": 60,
-"text": "<b>\u20ac17</b> Chisinau \u2192 Frankfurt tek y\u00f6n (%60 ucuz), 2027-04-07 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+RMO+to+FRA+on+2027-04-07+one+way\">kontrol et</a>"
-},
-"from:VCE": {
-"drop": 49,
-"text": "<b>\u20ac30</b> Venice \u2192 Nuremberg tek y\u00f6n (%49 ucuz), 2027-03-19 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+TSF+to+NUE+on+2027-03-19+one+way\">kontrol et</a>"
-},
-"to:CPH": {
-"drop": 48,
-"text": "<b>\u20ac57</b> Budapest \u2192 Copenhagen gidi\u015f-d\u00f6n\u00fc\u015f (%48 ucuz), 2027-04-06 \u2192 2027-04-11 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BUD+to+CPH+on+2027-04-06+through+2027-04-11\">kontrol et</a>"
-},
-"to:EVN": {
-"drop": 59,
-"text": "<b>\u20ac32</b> Budapest \u2192 Yerevan gidi\u015f-d\u00f6n\u00fc\u015f (%59 ucuz), 2027-03-01 \u2192 2027-03-15 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BUD+to+EVN+on+2027-03-01+through+2027-03-15\">kontrol et</a>"
-},
-"to:RMO": {
-"drop": 41,
-"text": "<b>\u20ac55</b> Istanbul \u2192 Chisinau gidi\u015f-d\u00f6n\u00fc\u015f (%41 ucuz), 2027-04-07 \u2192 2027-04-12 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+IST+to+RMO+on+2027-04-07+through+2027-04-12\">kontrol et</a>"
-},
-"to:VCE": {
-"drop": 47,
-"text": "<b>\u20ac56</b> Vienna \u2192 Venice gidi\u015f-d\u00f6n\u00fc\u015f (%47 ucuz), 2027-05-25 \u2192 2027-05-28 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+VIE+to+VCE+on+2027-05-25+through+2027-05-28\">kontrol et</a>"
-}
-}
+"last": 1798667808,
+"waiting": {}
 },
 "fares": {
 "from:AGA": {
@@ -173,8 +137,8 @@
 "t": 1797645996
 },
 "from:CLJ:DE:2027-01": {
-"price": 13.0,
-"t": 1798382958
+"price": 11.0,
+"t": 1798667808
 },
 "from:CTA:DE:2026-12": {
 "price": 30.0,
@@ -183,6 +147,10 @@
 "from:DEB:TR:2027-02": {
 "price": 26.0,
 "t": 1798546367
+},
+"from:DEB:TR:2027-03": {
+"price": 28.0,
+"t": 1798667808
 },
 "from:EAP:CZ:2027-03": {
 "price": 24.0,
@@ -296,13 +264,17 @@
 "price": 29.0,
 "t": 1798593869
 },
+"from:RMO:CZ:2027-01": {
+"price": 16.0,
+"t": 1798667808
+},
 "from:RMO:DE:2027-01": {
 "price": 19.0,
 "t": 1798646263
 },
 "from:RMO:DE:2027-02": {
-"price": 24.0,
-"t": 1798546367
+"price": 20.0,
+"t": 1798667808
 },
 "from:RMO:DE:2027-04": {
 "price": 17.0,
@@ -437,8 +409,8 @@
 "t": 1797477288
 },
 "to:BUD:TR:2027-02": {
-"price": 52.0,
-"t": 1798593869
+"price": 46.0,
+"t": 1798667808
 },
 "to:BUH:CZ:2027-02": {
 "price": 50.0,
