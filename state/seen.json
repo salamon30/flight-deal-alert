@@ -38,7 +38,12 @@
 },
 "digest": {
 "last": 1798575093,
-"waiting": {}
+"waiting": {
+"from:RIX": {
+"drop": 50,
+"text": "<b>\u20ac29</b> Riga \u2192 Prague tek y\u00f6n (%50 ucuz), 2027-03-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+RIX+to+PRG+on+2027-03-14+one+way\">kontrol et</a>"
+}
+}
 },
 "fares": {
 "from:AGA": {
@@ -245,6 +250,10 @@
 "price": 15.0,
 "t": 1797601813
 },
+"from:RIX:CZ:2027-03": {
+"price": 29.0,
+"t": 1798593869
+},
 "from:RMO:DE:2027-01": {
 "price": 24.0,
 "t": 1798291695
@@ -382,8 +391,8 @@
 "t": 1797477288
 },
 "to:BUD:TR:2027-02": {
-"price": 56.0,
-"t": 1798209467
+"price": 52.0,
+"t": 1798593869
 },
 "to:BUH:CZ:2027-02": {
 "price": 50.0,
