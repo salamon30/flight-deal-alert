@@ -42,6 +42,22 @@
 "from:RIX": {
 "drop": 50,
 "text": "<b>\u20ac29</b> Riga \u2192 Prague tek y\u00f6n (%50 ucuz), 2027-03-14 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+RIX+to+PRG+on+2027-03-14+one+way\">kontrol et</a>"
+},
+"from:RMO": {
+"drop": 57,
+"text": "<b>\u20ac15</b> Chisinau \u2192 Istanbul tek y\u00f6n (%57 ucuz), 2027-04-03 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+RMO+to+IST+on+2027-04-03+one+way\">kontrol et</a>"
+},
+"from:VCE": {
+"drop": 49,
+"text": "<b>\u20ac30</b> Venice \u2192 Nuremberg tek y\u00f6n (%49 ucuz), 2027-03-19 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+TSF+to+NUE+on+2027-03-19+one+way\">kontrol et</a>"
+},
+"to:CPH": {
+"drop": 48,
+"text": "<b>\u20ac57</b> Budapest \u2192 Copenhagen gidi\u015f-d\u00f6n\u00fc\u015f (%48 ucuz), 2027-04-06 \u2192 2027-04-11 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BUD+to+CPH+on+2027-04-06+through+2027-04-11\">kontrol et</a>"
+},
+"to:EVN": {
+"drop": 59,
+"text": "<b>\u20ac32</b> Budapest \u2192 Yerevan gidi\u015f-d\u00f6n\u00fc\u015f (%59 ucuz), 2027-03-01 \u2192 2027-03-15 \u00b7 <a href=\"https://www.google.com/travel/flights?q=Flights+from+BUD+to+EVN+on+2027-03-01+through+2027-03-15\">kontrol et</a>"
 }
 }
 },
@@ -55,8 +71,8 @@
 "t": 1796993687
 },
 "from:AGA:DE:2027-01": {
-"price": 55.0,
-"t": 1798493245
+"price": 50.0,
+"t": 1798617829
 },
 "from:AGP:DE:2027-01": {
 "price": 27.0,
@@ -275,8 +291,8 @@
 "t": 1798546367
 },
 "from:RMO:TR:2027-04": {
-"price": 16.0,
-"t": 1798575093
+"price": 15.0,
+"t": 1798617829
 },
 "from:RMO:TR:2027-05": {
 "price": 15.0,
@@ -341,6 +357,10 @@
 "from:VCE:AT:2027-02": {
 "price": 13.0,
 "t": 1797728134
+},
+"from:VCE:DE:2027-03": {
+"price": 30.0,
+"t": 1798617829
 },
 "from:VIE:TR:2027-01": {
 "price": 10.0,
@@ -419,8 +439,8 @@
 "t": 1797689236
 },
 "to:CPH:HU:2027-04": {
-"price": 60.0,
-"t": 1798493245
+"price": 57.0,
+"t": 1798617829
 },
 "to:CTA:DE:2027-03": {
 "price": 39.0,
@@ -439,8 +459,8 @@
 "t": 1797575561
 },
 "to:EVN:HU:2027-03": {
-"price": 38.0,
-"t": 1798413316
+"price": 32.0,
+"t": 1798617829
 },
 "to:GHV:DE:2027-03": {
 "price": 37.0,
