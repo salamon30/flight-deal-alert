@@ -31,6 +31,7 @@
 "https://www.urlaubspiraten.de/fluege/die-billigsten-europa-fluege-uebersicht": 1797316575,
 "https://www.urlaubspiraten.de/fluege/estonia-airbaltic": 1798124187,
 "https://www.urlaubspiraten.de/fluege/fluege-ryanair-mix": 1797430720,
+"https://www.urlaubspiraten.de/fluege/fluege-wizz-albanien": 1798738224,
 "https://www.urlaubspiraten.de/fluege/flugsale-wizzair": 1797926217,
 "https://www.urlaubspiraten.de/fluege/guenstige-fluege-nach-budapest": 1798124187,
 "https://www.urlaubspiraten.de/fluege/guenstige-fluege-nach-edinburgh": 1798124187,
@@ -40,7 +41,7 @@
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1798667808,
+"last": 1798738224,
 "waiting": {}
 },
 "fares": {
@@ -336,6 +337,10 @@
 "price": 29.0,
 "t": 1797619940
 },
+"from:TGD:DE:2027-02": {
+"price": 18.0,
+"t": 1798738224
+},
 "from:TIA:AT:2027-01": {
 "price": 28.0,
 "t": 1798037984
@@ -472,6 +477,10 @@
 "price": 62.0,
 "t": 1797666678
 },
+"to:KRK:AT:2027-02": {
+"price": 30.0,
+"t": 1798738224
+},
 "to:KRK:DE:2027-01": {
 "price": 51.0,
 "t": 1797501191
@@ -495,6 +504,10 @@
 "to:MFM:TR:2027-01": {
 "price": 461.0,
 "t": 1797747348
+},
+"to:MIL:DE:2027-01": {
+"price": 33.0,
+"t": 1798738224
 },
 "to:OPO:DE:2027-02": {
 "price": 39.0,
@@ -544,6 +557,10 @@
 "price": 49.0,
 "t": 1798455898
 },
+"to:SBZ:DE:2027-02": {
+"price": 45.0,
+"t": 1798738224
+},
 "to:SCO": {
 "price": 143.0,
 "t": 1796990196
@@ -580,6 +597,10 @@
 "price": 55.0,
 "t": 1798399943
 },
+"to:TGD:DE:2027-02": {
+"price": 45.0,
+"t": 1798738224
+},
 "to:TGD:HU:2027-01": {
 "price": 52.0,
 "t": 1797501191
@@ -591,6 +612,14 @@
 "to:TNG:DE:2027-01": {
 "price": 45.0,
 "t": 1796993687
+},
+"to:TPE:DE:2027-02": {
+"price": 462.0,
+"t": 1798738224
+},
+"to:TRN:CZ:2027-02": {
+"price": 29.0,
+"t": 1798738224
 },
 "to:URC": {
 "price": 237.0,
