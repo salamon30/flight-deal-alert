@@ -1,7 +1,7 @@
 {
-"found": "2026-12-28",
-"from": "Istanbul",
-"one_way": false,
-"price_eur": 421,
-"to": "Las Vegas"
+"found": "2026-12-31",
+"from": "Shanghai",
+"one_way": true,
+"price_eur": 197,
+"to": "Istanbul"
 }
