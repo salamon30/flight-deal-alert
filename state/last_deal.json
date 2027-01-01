@@ -1,7 +1,7 @@
 {
-"found": "2026-12-31",
-"from": "Munich",
-"one_way": false,
-"price_eur": 462,
-"to": "Taipei"
+"found": "2027-01-01",
+"from": "Beijing",
+"one_way": true,
+"price_eur": 172,
+"to": "Istanbul"
 }
