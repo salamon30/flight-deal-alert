@@ -36,7 +36,7 @@
 "https://www.urlaubspiraten.de/fluege/vietnam-china-southern": 1797389753
 },
 "digest": {
-"last": 1798738224,
+"last": 1798851342,
 "waiting": {}
 },
 "fares": {
@@ -91,6 +91,10 @@
 "from:BRS:CZ:2027-01": {
 "price": 22.0,
 "t": 1798516806
+},
+"from:BRU:AT:2027-02": {
+"price": 17.0,
+"t": 1798851342
 },
 "from:BRU:CZ:2027-03": {
 "price": 17.0,
@@ -243,6 +247,10 @@
 "from:PRN:DE:2027-01": {
 "price": 27.0,
 "t": 1798646263
+},
+"from:RAI:TR:2027-01": {
+"price": 174.0,
+"t": 1798851342
 },
 "from:RAK:DE:2027-01": {
 "price": 24.0,
